@@ -1983,6 +1983,21 @@ const struct apple_sleep_smc_policy *apple_sleep_smc_policy(void)
 }
 EXPORT_SYMBOL_GPL(apple_sleep_smc_policy);
 
+/*
+ * TEST ONLY. Refuse one sleep, then clear: 1 after the CPU hold, 2 at the last check before
+ * the enclave stop.
+ */
+static int sleep_refuse_at;
+module_param_named(refuse_at, sleep_refuse_at, int, 0644);
+
+static bool sleep_test_refuse(struct apple_sleep *s, int where)
+{
+	if (cmpxchg(&sleep_refuse_at, where, 0) != where)
+		return false;
+	dev_info(s->dev, "test: refusing this sleep at point %d\n", where);
+	return true;
+}
+
 static bool sleep_j813_smc_late = true;
 module_param_named(j813_smc_late, sleep_j813_smc_late, bool, 0444);
 MODULE_PARM_DESC(j813_smc_late,
@@ -6436,6 +6451,10 @@ static int apple_sleep_enter_prepare(struct apple_sleep *s)
 	if (apple_sleep_dry(s))
 		return apple_sleep_enter_dry(s);
 	ret = apple_sleep_cpus_hold(s);
+	if (!ret && sleep_test_refuse(s, 1)) {
+		step = "test: refuse_at 1";
+		ret = -EBUSY;
+	}
 	if (!ret && !s->soc->enclave_first) {
 		step = "display prepare";
 		if (s->soc->regions)
@@ -6467,6 +6486,10 @@ static int apple_sleep_enter_prepare(struct apple_sleep *s)
 	}
 	if (!ret && pm_wakeup_pending()) {
 		step = "wakeup pending";
+		ret = -EBUSY;
+	}
+	if (!ret && sleep_test_refuse(s, 2)) {
+		step = "test: refuse_at 2";
 		ret = -EBUSY;
 	}
 	if (ret && s->soc->regions)
