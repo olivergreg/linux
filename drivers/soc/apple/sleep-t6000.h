@@ -735,6 +735,72 @@ static int t6000_domain_find(struct device_node *np)
 }
 
 /*
+ * TEST ONLY: what a power word does during one of the fixed waits. The wait keeps its length;
+ * the word is sampled through it. Reported once per wake by t6000_test_report().
+ */
+enum { T6000_TW_KICK, T6000_TW_RESET, T6000_TW_DCS_MIN, T6000_TW_DCS_REF, T6000_TW_SITES };
+
+static struct t6000_test_watch {
+	unsigned int n, changed, busy_at_start, max_settle_us, max_busy_us;
+	u32 first, last;
+} t6000_tw[T6000_TW_SITES];
+static unsigned int t6000_tw_max_pass, t6000_tw_ptd_ack_us, t6000_tw_ptd_ack_timeouts;
+static bool t6000_tw_report;
+static u64 t6000_tw_ptd_req_after;
+
+static void t6000_test_watch(unsigned int site, void __iomem *reg, unsigned int us)
+{
+	struct t6000_test_watch *w = &t6000_tw[site];
+	u32 prev = readl(reg), val;
+	unsigned int t, settle = 0, busy = 0;
+
+	if (!w->n)
+		w->first = prev;
+	if (prev & T6000_PS_BUSY)
+		w->busy_at_start++;
+	for (t = 1; t <= us; t++) {
+		udelay(1);
+		val = readl(reg);
+		if (val != prev) {
+			settle = t;
+			prev = val;
+		}
+		if (val & T6000_PS_BUSY)
+			busy = t;
+	}
+	w->n++;
+	if (settle)
+		w->changed++;
+	w->max_settle_us = max(w->max_settle_us, settle);
+	w->max_busy_us = max(w->max_busy_us, busy);
+	w->last = prev;
+}
+
+static void t6000_test_report(struct apple_sleep *s)
+{
+	static const char *const names[T6000_TW_SITES] = {
+		"retry kick", "reset clear", "dcs min clear", "dcs word rewrite",
+	};
+	unsigned int i;
+
+	if (!t6000_tw_report)
+		return;
+	t6000_tw_report = false;
+	for (i = 0; i < T6000_TW_SITES; i++) {
+		struct t6000_test_watch *w = &t6000_tw[i];
+
+		dev_info(s->dev, "T6000 TEST wait %s: %u times, word changed in %u, last change after %u us, busy at start %u, busy until %u us, first %#x last %#x\n",
+			 names[i], w->n, w->changed, w->max_settle_us, w->busy_at_start,
+			 w->max_busy_us, w->first, w->last);
+		memset(w, 0, sizeof(*w));
+	}
+	dev_info(s->dev, "T6000 TEST domain restore: last pass %u; PTD acknowledged after %u us (%u timeouts), requests read %#llx\n",
+		 t6000_tw_max_pass, t6000_tw_ptd_ack_us, t6000_tw_ptd_ack_timeouts,
+		 t6000_tw_ptd_req_after);
+	t6000_tw_max_pass = 0;
+}
+
+/*
  * One domain back to its saved state, parents first: minimum state, target with AUTO_ENABLE
  * off, then AUTO_ENABLE. A domain that doesn't follow is taken to 0 first on later passes.
  */
@@ -775,7 +841,7 @@ static void t6000_domain_on(unsigned int i, unsigned int depth, unsigned long *s
 	cur |= saved & T6000_PS_AUTO;
 	if (t->domain_pass && !FIELD_GET(PS_ACTUAL, readl(d->reg))) {
 		writel(cur & ~PS_ACTUAL, d->reg);
-		udelay(100);
+		t6000_test_watch(T6000_TW_KICK, d->reg, 100);
 	}
 	writel(cur | (saved & PS_TARGET), d->reg);
 	for (n = 0; n < 2000 && FIELD_GET(PS_ACTUAL, readl(d->reg)) <
@@ -790,7 +856,7 @@ static void t6000_domain_on(unsigned int i, unsigned int depth, unsigned long *s
 	cur = readl(d->reg);
 	if ((cur & T6000_PS_RESET) && !(saved & T6000_PS_RESET) && FIELD_GET(PS_ACTUAL, cur)) {
 		writel(cur & ~(T6000_PS_RESET | T6000_PS_BUSY | PS_FLAGS | PS_ACTUAL), d->reg);
-		udelay(1);
+		t6000_test_watch(T6000_TW_RESET, d->reg, 20);
 		cur = readl(d->reg);
 	}
 	if (!followed)
@@ -811,6 +877,7 @@ static void t6000_domains_restore(void)
 		if (pass)
 			mdelay(10);
 		t->domain_pass = pass;
+		t6000_tw_max_pass = max(t6000_tw_max_pass, pass);
 		t->domains_stuck = 0;
 		bitmap_zero(seen, T6000_DOMAINS_MAX);
 		for (i = 0; i < t->ndomains; i++)
@@ -1423,7 +1490,7 @@ static void t6000_dcs_words_commit(void)
 		if (!t->dcs_ref_taken) {
 			if (val & T6000_PS_MIN) {
 				writel(val & ~(T6000_PS_MIN | T6000_PS_RESET | PS_FLAGS), d->reg);
-				udelay(100);
+				t6000_test_watch(T6000_TW_DCS_MIN, d->reg, 100);
 				t->dcs_floors++;
 				val = readl(d->reg);
 			}
@@ -1436,7 +1503,7 @@ static void t6000_dcs_words_commit(void)
 		writel((val & ~(PS_TARGET | PS_AUTO_ENABLE | T6000_PS_MIN | T6000_PS_RESET |
 				PS_FLAGS)) |
 		       (ref & (PS_TARGET | PS_AUTO_ENABLE | T6000_PS_MIN)), d->reg);
-		udelay(100);
+		t6000_test_watch(T6000_TW_DCS_REF, d->reg, 100);
 		if (!t->dcs_changed++) {
 			t->dcs_changed_first = d;
 			t->dcs_changed_was = val;
@@ -1949,13 +2016,33 @@ static void t6000_sleep_finish(struct apple_sleep *s)
 			writeq(cur | t->ptd_req_saved, t->ptd + T6000_PTD_PS_REQ_WR);
 		for (i = 0; i < 4; i++)
 			writeq(t->dvfs_saved[i], t->ptd + T6000_PTD_DVFS_WR(i));
-		mdelay(10);
+		{
+			/* TEST ONLY: when the PMP acknowledges the requests, inside the 10 ms */
+			unsigned int us;
+
+			/* Counted in delays: the clocks may not run this early in a wake. */
+			for (us = 0; us < 10000; us += 10) {
+				u64 ack = readq(t->ptd + T6000_PTD_PS_ACK_RD);
+
+				if ((ack & t->ptd_req_saved) == t->ptd_req_saved)
+					break;
+				udelay(10);
+			}
+			if (us >= 10000)
+				t6000_tw_ptd_ack_timeouts++;
+			t6000_tw_ptd_ack_us = us;
+			t6000_tw_ptd_req_after = readq(t->ptd + T6000_PTD_PS_REQ_RD);
+			for (; us < 10000; us += 10)
+				udelay(10);
+			t6000_tw_report = true;
+		}
 		t->ptd_written = false;
 	}
 
 	t6000_wdt_restore(s);
 
 	t6000_report_incomplete(s);
+	t6000_test_report(s);
 	if (t->aon_at_wake_valid) {
 		dev_info(s->dev, "T6000 TEST: always-on words at the wake: %#x %#x %#x %#x %#x %#x %#x %#x\n",
 			 t->aon_at_wake[0], t->aon_at_wake[1], t->aon_at_wake[2],
