@@ -392,6 +392,8 @@ struct apple_dcp_hw_data {
 	 * stopped before the sleep and booted from scratch after it, see dcp_sleep_13_5_stop().
 	 */
 	bool sleep_13_5;
+	/* The DP-to-HDMI converter of this output is powered down for a firmware-driven sleep. */
+	bool sleep_dp2hdmi_off;
 	/* The firmware crashes on any mode but the 120 Hz boot timing, see dcp_mode_settable(). */
 	bool only_120hz_modes;
 	/* A firmware 27 sleep in progress, and how it ended */
