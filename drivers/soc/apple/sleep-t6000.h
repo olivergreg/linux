@@ -559,6 +559,9 @@ static struct t6000_sleep {
 
 	u32 aon_saved[ARRAY_SIZE(t6000_aon_commit_off)];
 	bool aon_saved_valid;
+	/* TEST ONLY: the words as the wake found them, before they are put back */
+	u32 aon_at_wake[ARRAY_SIZE(t6000_aon_commit_off)];
+	bool aon_at_wake_valid;
 
 	u32 sep_pg_saved;
 	bool sep_pg_cleared;
@@ -1844,6 +1847,9 @@ static void t6000_sleep_wake(struct apple_sleep *s)
 
 	/* The always-on power words the commit lowered: they kept that through the sleep */
 	if (t->aon_saved_valid) {
+		for (i = 0; i < ARRAY_SIZE(t6000_aon_commit_off); i++)
+			t->aon_at_wake[i] = readl(s->ps_aon + t6000_aon_commit_off[i].offset);
+		t->aon_at_wake_valid = true;
 		for (i = ARRAY_SIZE(t6000_aon_commit_off); i-- > 0;) {
 			void __iomem *reg = s->ps_aon + t6000_aon_commit_off[i].offset;
 			u32 saved = t->aon_saved[i];
@@ -1950,6 +1956,13 @@ static void t6000_sleep_finish(struct apple_sleep *s)
 	t6000_wdt_restore(s);
 
 	t6000_report_incomplete(s);
+	if (t->aon_at_wake_valid) {
+		dev_info(s->dev, "T6000 TEST: always-on words at the wake: %#x %#x %#x %#x %#x %#x %#x %#x\n",
+			 t->aon_at_wake[0], t->aon_at_wake[1], t->aon_at_wake[2],
+			 t->aon_at_wake[3], t->aon_at_wake[4], t->aon_at_wake[5],
+			 t->aon_at_wake[6], t->aon_at_wake[7]);
+		t->aon_at_wake_valid = false;
+	}
 	if (t->dcs_floors) {
 		dev_dbg(s->dev, "T6000: minimum state cleared in %u dcs power words at the first sleep\n",
 			t->dcs_floors);
