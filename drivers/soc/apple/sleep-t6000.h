@@ -746,6 +746,8 @@ static struct t6000_test_watch {
 } t6000_tw[T6000_TW_SITES];
 static unsigned int t6000_tw_max_pass, t6000_tw_ptd_ack_us, t6000_tw_ptd_ack_timeouts;
 static bool t6000_tw_report;
+/* TEST ONLY: what the drain before the commit took out of the SMC's mailbox */
+static int t6000_tw_smc_late;
 static u64 t6000_tw_ptd_req_after;
 
 static void t6000_test_watch(unsigned int site, void __iomem *reg, unsigned int us)
@@ -798,6 +800,7 @@ static void t6000_test_report(struct apple_sleep *s)
 		 t6000_tw_max_pass, t6000_tw_ptd_ack_us, t6000_tw_ptd_ack_timeouts,
 		 t6000_tw_ptd_req_after);
 	t6000_tw_max_pass = 0;
+	dev_info(s->dev, "T6000 TEST: SMC messages taken at the commit: %d\n", t6000_tw_smc_late);
 }
 
 /*
@@ -1795,7 +1798,7 @@ skip_pll:
 	 * holds its wake line up from its mailbox, and the sequencer then does not take the SoC
 	 * down: this core would wait in its last WFI until WD1 resets it.
 	 */
-	apple_sleep_smc_drain(s);
+	t6000_tw_smc_late = apple_sleep_smc_drain(s);
 	t6000_wdt_arm(s, 150);
 }
 
