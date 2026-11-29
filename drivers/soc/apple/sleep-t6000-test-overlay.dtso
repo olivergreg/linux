@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-2.0-only OR MIT
+/*
+ * TEST ONLY, not for submission. The running device tree on the test
+ * machine comes from the boot loader and lacks the nodes this series adds
+ * to t600x-die0.dtsi and t6000-j314s.dts. This overlay carries the same
+ * nodes and properties so that the series can be tested without updating
+ * the boot loader. Phandle 0x51 is /soc/dcp@38bc00000 in that device tree.
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/soc";
+		__overlay__ {
+			#address-cells = <2>;
+			#size-cells = <2>;
+
+			sleep-controller@28e080000 {
+				compatible = "apple,t6000-sleep";
+				reg = <0x2 0x8e080000 0x0 0x1000>,
+				      <0x2 0x8e580000 0x0 0x1000>,
+				      <0x2 0x92280000 0x0 0x1000>,
+				      <0x2 0x8e0d4000 0x0 0x14>,
+				      <0x2 0x8e098000 0x0 0x24>,
+				      <0x2 0x925c4000 0x0 0x4>,
+				      <0x2 0x922b0000 0x0 0x40>,
+				      <0x2 0x92004000 0x0 0x40>,
+				      <0x2 0x8e0cc200 0x0 0x4>,
+				      <0x2 0x10e20000 0x0 0x29000>,
+				      <0x2 0x11e20000 0x0 0x29000>,
+				      <0x2 0x12e20000 0x0 0x29000>,
+				      <0x2 0x8e038000 0x0 0x200>,
+				      <0x2 0x8e224000 0x0 0x4>,
+				      <0x2 0x8e20c800 0x0 0x4>,
+				      <0x5 0x8c008000 0x0 0x300>,
+				      <0x2 0x00000000 0x0 0x160000>,
+				      <0x2 0x01000000 0x0 0x160000>,
+				      <0x2 0x02000000 0x0 0x160000>,
+				      <0x2 0x03000000 0x0 0x160000>,
+				      <0x2 0x8e3c0000 0x0 0x19000>,
+				      <0x2 0x920a1300 0x0 0x100>;
+				reg-names = "ps", "ps-east", "ps-aon",
+					    "cpu-start", "cluster", "commit",
+					    "wdt", "wake", "sep-pg",
+					    "acc0", "acc1", "acc2",
+					    "clkgen", "pll0", "dcs", "apcie-q",
+					    "amcc0", "amcc1", "amcc2", "amcc3",
+					    "ptd", "spmi";
+				apple,wake-enable = <12 14 26 27 40 43 49 50 51 52 54 85 90 126 127 128 129 130 131 132 133>;
+				apple,display-coprocessors = <0x51>;
+				apple,pinctrl = <0x5b>;
+				apple,pinctrl-skip-pins = <114 115 119>;
+				status = "okay";
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/soc/smc@290400000";
+		__overlay__ {
+			apple,sleep-pmvc = <0x100>;
+			apple,sleep-low-pins = <26>;
+		};
+	};
+
+	fragment@2 {
+		target-path = "/soc/pmp@28e700000";
+		__overlay__ {
+			apple,sram-keep = <0x0 0x100000>;
+		};
+	};
+
+	fragment@4 { target-path = "/soc/i2c@39b040000/usb-pd@38"; __overlay__ { apple,sleep-ssps; }; };
+	fragment@5 { target-path = "/soc/i2c@39b040000/usb-pd@3f"; __overlay__ { apple,sleep-ssps; }; };
+	fragment@6 { target-path = "/soc/i2c@39b040000/usb-pd@3b"; __overlay__ { apple,sleep-ssps; }; };
+	fragment@7 { target-path = "/soc/i2c@39b040000/usb-pd@3a"; __overlay__ { apple,sleep-ssps; }; };
+};
