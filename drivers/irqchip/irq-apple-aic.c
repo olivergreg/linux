@@ -319,7 +319,7 @@ static const struct aic_info aic2_info __initconst = {
 	.local_fast_ipi = true,
 	/* The configuration goes with the SoC's power in a firmware-driven suspend. */
 	.fw_suspend	= true,
-	.fw_suspend_described = apple_t6000_sleep_described,
+	/* TEST ONLY: the test overlay adds the sleep node after this driver has started */
 };
 
 static const struct aic_info aic3_info __initconst = {
