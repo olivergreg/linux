@@ -311,6 +311,8 @@ static int sep_pm_commit_stop(void *data)
 	if (ret)
 		goto out;
 	c->sent = true;
+	/* TEST ONLY: what the power word reads before any answer could have come */
+	pr_info("SEP TEST: power word %#x right after the send\n", readl(c->ps));
 	while (!c->answered && !sep_ps_down(c->state = readl(c->ps)) &&
 	       c->answer_us < SEP_PM_TIMEOUT_US) {
 		ret = apple_mbox_poll_one(c->mbox);
@@ -341,6 +343,8 @@ out:
 		 * in place of an answer that reports an error.
 		 */
 	}
+	pr_info("SEP TEST: answered %d after %u us, result %#x, power word %#x\n",
+		c->answered, c->answer_us, c->reply_result, c->state);
 	if (c->answered && c->reply_result)
 		ret = -EREMOTEIO;
 	/* Native cmsgSLEEP errors/abort/timeout are fatal, never cancellation. */
