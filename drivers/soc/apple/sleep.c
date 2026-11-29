@@ -6358,6 +6358,14 @@ static int apple_sleep_smc_late_notice(struct apple_sleep *s)
 	return s->smc.late_notice(s->smc.data, &s->smc_idle_sent, &s->smc_idle_ack);
 }
 
+/* After the SMC's sleep notice: its mailbox emptied of what it has posted since. */
+static int apple_sleep_smc_drain(struct apple_sleep *s)
+{
+	if (!s->smc.dev || !s->smc.held || !s->smc.saved_ops || !s->smc.saved_ops->drain)
+		return -ENODEV;
+	return s->smc.saved_ops->drain(s->smc.data);
+}
+
 /* Past the point of no return: one pmVC write alone, as macOS's after ANS. */
 static int apple_sleep_smc_pmvc(struct apple_sleep *s)
 {

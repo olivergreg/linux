@@ -1884,10 +1884,34 @@ out:
 	return ret;
 }
 
+/*
+ * After the notice: a message the SMC posts on its own (a charger pulled, a key) stays in its
+ * mailbox, where it holds the SMC's wake line up. Taken out here and kept for the wake, as the
+ * ones before the notice's end are.
+ */
+static int apple_smc_sleep_saved_drain(void *data)
+{
+	struct apple_smc *smc = data;
+	int i, ret, taken = 0;
+
+	if (!smc->saved_scope || !smc->ap_notified)
+		return -EINVAL;
+	for (i = 0; i < 64; i++) {
+		ret = apple_rtkit_m5_saved_poll(smc->rtk);
+		if (ret < 0)
+			return ret;
+		if (!ret)
+			return taken;
+		taken++;
+	}
+	return -ENOBUFS;
+}
+
 static const struct apple_sleep_smc_saved_ops apple_smc_j813_saved_ops = {
 	.begin = apple_smc_sleep_saved_begin,
 	.late_notice = apple_smc_sleep_after_peers,
 	.end = apple_smc_j813_saved_end,
+	.drain = apple_smc_sleep_saved_drain,
 };
 
 static int apple_smc_prepare_policy(struct apple_smc *smc)

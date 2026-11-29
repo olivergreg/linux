@@ -1790,6 +1790,12 @@ skip_pll:
 
 	/* 12. Every interrupt line masked here, so the timer's is the last write */
 	t6000_aic_mask_all();
+	/*
+	 * A message the SMC posted after its sleep notice (a charger pulled as the lid closes)
+	 * holds its wake line up from its mailbox, and the sequencer then does not take the SoC
+	 * down: this core would wait in its last WFI until WD1 resets it.
+	 */
+	apple_sleep_smc_drain(s);
 	t6000_wdt_arm(s, 150);
 }
 

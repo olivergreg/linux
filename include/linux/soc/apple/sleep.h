@@ -73,6 +73,11 @@ struct apple_sleep_smc_saved_ops {
 	void (*woken)(void *data);
 	/* Optional, after the irreversible stops: pmVC alone, before late_notice (which then skips it). */
 	int (*pmvc)(void *data);
+	/*
+	 * Optional, after late_notice: what the coprocessor has posted since, taken out of its
+	 * mailbox and kept for the wake. Returns how many messages, or an error.
+	 */
+	int (*drain)(void *data);
 };
 
 #if IS_ENABLED(CONFIG_APPLE_SOC_SLEEP)
