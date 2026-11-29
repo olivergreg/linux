@@ -71,8 +71,4 @@
 		};
 	};
 
-	fragment@4 { target-path = "/soc/i2c@39b040000/usb-pd@38"; __overlay__ { apple,sleep-ssps; }; };
-	fragment@5 { target-path = "/soc/i2c@39b040000/usb-pd@3f"; __overlay__ { apple,sleep-ssps; }; };
-	fragment@6 { target-path = "/soc/i2c@39b040000/usb-pd@3b"; __overlay__ { apple,sleep-ssps; }; };
-	fragment@7 { target-path = "/soc/i2c@39b040000/usb-pd@3a"; __overlay__ { apple,sleep-ssps; }; };
 };
