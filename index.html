@@ -73,7 +73,7 @@ h1{font-size:38px;line-height:1.1;font-weight:640;letter-spacing:-.028em}
 .cr-t i{display:block;height:100%;border-radius:3px}
 .cr.base i{background:var(--base)}
 .cr.win i{background:var(--win)}
-.cr.mac i{box-shadow:inset 0 0 0 1.5px var(--sky);background:color-mix(in srgb,var(--sky) 14%,transparent)}
+.cr.mid i{background:color-mix(in srgb,var(--win) 45%,transparent)}
 .cr.win .cr-l span,.cr.win .cr-l b{color:var(--win)}
 .cr.win .cr-l span{font-weight:560}
 .foot{margin-top:auto;padding-top:16px;font-size:12.5px;color:var(--soft)}
@@ -92,7 +92,7 @@ h2{font-size:20px;line-height:1.25;font-weight:620;letter-spacing:-.015em}
 .wl-n b{display:block;font-weight:560;line-height:1.35}
 .wl-n span{display:block;font-size:12.5px;color:var(--soft);line-height:1.4;margin-top:2px}
 .lead .wl-n b{font-weight:650}
-.wl-p{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:5px 10px;align-items:center}
+.wl-p{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:5px 10px;align-items:center}
 .bar{display:block;height:7px;border-radius:2px;background:var(--faint);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:2px}
 .b0{width:100%;background:var(--base)}
@@ -156,6 +156,25 @@ h4{margin:26px 0 8px;font-size:13px;font-weight:600}
 .levers .rk-t{margin:7px 0 8px}
 .levers .lv-l b{color:var(--sky)}
 
+/* Steps and findings */
+.steps li{padding:10px 0 16px;border-bottom:1px solid var(--rule)}
+.steps li:first-child{padding-top:0}
+.steps li:last-child{border-bottom:0}
+.steps .lv-l>span{font-weight:560}
+.steps .lv-l b{color:var(--win)}
+.steps p,.rank p{margin-top:3px;font-size:12px;line-height:1.45;color:var(--soft)}
+.steps .cmp{gap:7px;margin-top:9px}
+.rank p{margin-top:5px}
+.cost{--c:var(--amb)}.save{--c:var(--win)}
+.cr.cost i{background:var(--amb)}
+.cost .rk-l b,.cr.cost .cr-l b{color:var(--amb)}
+.save .rk-l b{color:var(--win)}
+.static{margin-top:34px}
+.nulls li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--faint);font-size:13px;line-height:1.35}
+.nulls li:last-child{border-bottom:0}
+.nulls small{display:block;margin-top:2px;font-size:12px;color:var(--soft)}
+.nulls b{font-weight:600;font-size:12.5px;white-space:nowrap}
+
 /* Matrix */
 .scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
 table{width:100%;min-width:640px;border-collapse:collapse;font-size:13px;line-height:1.4}
@@ -179,14 +198,11 @@ tbody tr.grp:first-child th{padding-top:14px}
 .gate p{margin-top:5px;font-size:12.5px;color:var(--soft);line-height:1.6;text-wrap:pretty}
 .gate p b{color:var(--ink);font-weight:560}
 .gate .chips{margin-top:8px}
-.seg{display:flex;gap:2px;height:6px;margin:10px 0 2px;max-width:280px}
-.seg i{border-radius:1px}
-.seg .s1{flex:14;background:var(--win)}.seg .s2{flex:3;background:var(--base)}.seg .s3{flex:1;background:var(--neg)}
 
 /* Narrow frames */
 @media (max-width:860px){
-  .wl,.wl-head{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 76px 80px 64px;gap:0 14px}
-  .wl-p{grid-template-columns:minmax(0,1fr) 68px;gap:5px 8px}
+  .wl,.wl-head{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 82px 80px 64px;gap:0 14px}
+  .wl-p{grid-template-columns:minmax(0,1fr) 84px;gap:5px 8px}
   .v0,.v1{font-size:12px}
 }
 @media (max-width:640px){
@@ -199,11 +215,21 @@ tbody tr.grp:first-child th{padding-top:14px}
   .wl-head{display:none}
   .wl{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n g" "p p" "d h";gap:10px 16px;align-items:start}
   .wl-n{grid-area:n}.wl-g{grid-area:g}.wl-p{grid-area:p}.wl-d{grid-area:d;text-align:left}.wl-h{grid-area:h}
-  .wl-d>*,.wl-h>*{display:inline;margin-left:6px}
-  .wl-d>b{margin-left:0}
+  .wl-d>b,.wl-d>span,.wl-h>b,.wl-h>span{display:inline}
+  .wl-d>span,.wl-h>span{margin-left:6px}
   .measured{margin-top:20px}
   .pair,.gates{grid-template-columns:1fr;gap:44px}
   .gates{gap:0}
+  /* Matrix rows become two-column cards, so detail and status stay on screen. */
+  table{min-width:0}
+  table,tbody{display:block}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c e" "n s" "r s";gap:3px 16px;padding:10px 0;border-bottom:1px solid var(--faint)}
+  tbody tr.grp{display:block;padding:0;border:0}
+  .grp th{display:block}
+  td{padding:0;border:0}
+  td:nth-child(1){grid-area:r}td:nth-child(2){grid-area:c}td:nth-child(3){grid-area:e;text-align:right}td:nth-child(4){grid-area:n}td:nth-child(5){grid-area:s}
+  .ref.none{display:none}
 }
 @media print{.wl,.rank li,tr,.gate,.kpi{break-inside:avoid}*{print-color-adjust:exact}}
 </style>
@@ -217,13 +243,34 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
   <div class="bar-top">
     <div class="spec"><span>Apple M1 Pro</span><span>J314s</span><span>Linux 7.4</span></div>
     <div class="pack" role="group" aria-label="Battery pack for battery-life figures">
-      <button type="button" data-p="a" aria-pressed="true">Aged Battery (57.8 Wh)</button>
-      <button type="button" data-p="f" aria-pressed="false">Fresh Battery (69.6 Wh)</button>
+      <button type="button" data-p="a" aria-pressed="true">Aged 57.8 Wh</button>
+      <button type="button" data-p="f" aria-pressed="false">Fresh 69.6 Wh</button>
     </div>
   </div>
 </header>
 
 <div class="kpis" role="list">
+  <div class="kpi" role="listitem">
+    <div class="k">Firefox 4K30 HEVC, fullscreen</div>
+    <div class="fig"><strong>3.97 W</strong><span class="pill win">−42.5%</span><span class="pill win"><span data-a="+6.2 h" data-f="+7.4 h">+6.2 h</span></span></div>
+    <div class="cmp">
+      <div class="cr base"><div class="cr-l"><span>NV12 plane, stock pacing</span><b>6.91 W</b><em data-a="8.4 h" data-f="10.1 h">8.4 h</em></div><div class="cr-t"><i style="width:100%"></i></div></div>
+      <div class="cr mid"><div class="cr-l"><span>Empty-frame skip</span><b>4.59 W</b><em data-a="12.6 h" data-f="15.2 h">12.6 h</em></div><div class="cr-t"><i style="width:66.39%"></i></div></div>
+      <div class="cr win"><div class="cr-l"><span>AVD off between frames</span><b>3.97 W</b><em data-a="14.5 h" data-f="17.5 h">14.5 h</em></div><div class="cr-t"><i style="width:57.52%"></i></div></div>
+    </div>
+    <p class="foot">First and last bars come from different sessions</p>
+  </div>
+  <div class="kpi" role="listitem">
+    <div class="k">Firefox 1080p60 H.264, in page</div>
+    <div class="fig"><strong>4.39 W</strong><span class="pill win">−47.3%</span><span class="pill win"><span data-a="+6.2 h" data-f="+7.5 h">+6.2 h</span></span></div>
+    <div class="cmp">
+      <div class="cr base"><div class="cr-l"><span>Stock KWin</span><b>8.32 W</b><em data-a="6.9 h" data-f="8.4 h">6.9 h</em></div><div class="cr-t"><i style="width:100%"></i></div></div>
+      <div class="cr mid"><div class="cr-l"><span>NV12 underlay</span><b>6.30 W</b><em data-a="9.2 h" data-f="11.0 h">9.2 h</em></div><div class="cr-t"><i style="width:75.74%"></i></div></div>
+      <div class="cr mid"><div class="cr-l"><span>Empty-frame skip</span><b>5.10 W</b><em data-a="11.3 h" data-f="13.7 h">11.3 h</em></div><div class="cr-t"><i style="width:61.29%"></i></div></div>
+      <div class="cr win"><div class="cr-l"><span>AVD off between frames</span><b>4.39 W</b><em data-a="13.2 h" data-f="15.9 h">13.2 h</em></div><div class="cr-t"><i style="width:52.74%"></i></div></div>
+    </div>
+    <p class="foot">First and last bars come from different sessions</p>
+  </div>
   <div class="kpi" role="listitem">
     <div class="k">120 Hz idle, post-S2R</div>
     <div class="fig"><strong>−14.5%</strong><span class="pill mut">−472 mW</span><span class="pill win"><span data-a="+3.0 h" data-f="+3.6 h">+3.0 h</span></span></div>
@@ -238,28 +285,9 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
     <div class="fig"><strong>819 mW</strong><span class="pill win">−31.2%</span><span class="pill win"><span data-a="+22.0 h" data-f="+26.5 h">+22.0 h</span></span></div>
     <div class="cmp">
       <div class="cr base"><div class="cr-l"><span>Stock</span><b>1,190 mW</b><em data-a="48.6 h" data-f="58.5 h">48.6 h</em></div><div class="cr-t"><i style="width:100%"></i></div></div>
-      <div class="cr mac"><div class="cr-l"><span>macOS reference</span><b>870 mW</b><em data-a="66.4 h" data-f="80.0 h">66.4 h</em></div><div class="cr-t"><i style="width:73.10%"></i></div></div>
       <div class="cr win"><div class="cr-l"><span>Linux v7</span><b>819 mW</b><em data-a="70.6 h" data-f="85.0 h">70.6 h</em></div><div class="cr-t"><i style="width:68.83%"></i></div></div>
     </div>
     <p class="foot">Bluetooth off; 852 mW with it on</p>
-  </div>
-  <div class="kpi" role="listitem">
-    <div class="k">120 Hz idle animation</div>
-    <div class="fig"><strong>−27.1%</strong><span class="pill mut">−1.26 W saved</span><span class="pill win"><span data-a="+4.6 h" data-f="+5.6 h">+4.6 h</span></span></div>
-    <div class="cmp">
-      <div class="cr base"><div class="cr-l"><span>Unpaced</span><b>4.64 W</b><em data-a="12.4 h" data-f="15.0 h">12.4 h</em></div><div class="cr-t"><i style="width:100%"></i></div></div>
-      <div class="cr win"><div class="cr-l"><span>KWin + Interchange</span><b>3.38 W</b><em data-a="17.1 h" data-f="20.6 h">17.1 h</em></div><div class="cr-t"><i style="width:72.85%"></i></div></div>
-    </div>
-    <p class="foot">Returns to 120 Hz instantly on input</p>
-  </div>
-  <div class="kpi" role="listitem">
-    <div class="k">4K30 HEVC, NV12 scanout</div>
-    <div class="fig"><strong>−44.0%</strong><span class="pill mut">−3.38 W</span><span class="pill win"><span data-a="+5.9 h" data-f="+7.1 h">+5.9 h</span></span></div>
-    <div class="cmp">
-      <div class="cr base"><div class="cr-l"><span>GPU composited</span><b>7.68 W</b><em data-a="7.5 h" data-f="9.1 h">7.5 h</em></div><div class="cr-t"><i style="width:100%"></i></div></div>
-      <div class="cr win"><div class="cr-l"><span>NV12 direct scanout</span><b>4.30 W</b><em data-a="13.5 h" data-f="16.2 h">13.5 h</em></div><div class="cr-t"><i style="width:55.98%"></i></div></div>
-    </div>
-    <p class="foot">0.0 GPU IRQs/s in KWin 6.8 (1080p60: −3.41 W)</p>
   </div>
 </div>
 
@@ -276,6 +304,20 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
     <span>Gain</span>
   </div>
 <div class="wl">
+<div class="wl-n"><b>Firefox 4K30 HEVC, fullscreen</b><span>frame skip + AVD gating, across sessions</span></div>
+<div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">6,910.0 mW</span><span class="bar"><i class="b1" style="width:57.52%"></i></span><span class="v1">3,974.4 mW</span></div>
+<div class="wl-d"><b>−42.5%</b><span>−2,935.6 mW</span></div>
+<div class="wl-h"><b><span data-a="14.5 h" data-f="17.5 h">14.5 h</span></b><span>from <span data-a="8.4 h" data-f="10.1 h">8.4 h</span></span></div>
+<div class="wl-g"><b>+73.9%</b><span><span data-a="+6.2 h" data-f="+7.4 h">+6.2 h</span></span></div>
+</div>
+<div class="wl">
+<div class="wl-n"><b>Firefox 1080p60 H.264, in page</b><span>NV12, frame skip, AVD gating; across sessions</span></div>
+<div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">8,318.0 mW</span><span class="bar"><i class="b1" style="width:52.74%"></i></span><span class="v1">4,387.1 mW</span></div>
+<div class="wl-d"><b>−47.3%</b><span>−3,930.8 mW</span></div>
+<div class="wl-h"><b><span data-a="13.2 h" data-f="15.9 h">13.2 h</span></b><span>from <span data-a="6.9 h" data-f="8.4 h">6.9 h</span></span></div>
+<div class="wl-g"><b>+89.6%</b><span><span data-a="+6.2 h" data-f="+7.5 h">+6.2 h</span></span></div>
+</div>
+<div class="wl">
 <div class="wl-n"><b>Screen-off idle</b><span>post-S2R, BT off</span></div>
 <div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">1,190.1 mW</span><span class="bar"><i class="b1" style="width:68.83%"></i></span><span class="v1">819.1 mW</span></div>
 <div class="wl-d"><b>−31.2%</b><span>−371.0 mW</span></div>
@@ -290,18 +332,60 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
 <div class="wl-g"><b>+17.0%</b><span><span data-a="+3.0 h" data-f="+3.6 h">+3.0 h</span></span></div>
 </div>
 <div class="wl">
-<div class="wl-n"><b>4K30 HEVC, NV12 scanout</b><span>KWin 6.8, 0.0 GPU IRQ/s, <code>bl=66</code></span></div>
+<div class="wl-n"><b>mpv 4K30 HEVC, GPU to NV12 plane</b><span><code>vo=gpu</code> to <code>dmabuf-wayland</code>, one run each</span></div>
 <div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">7,675.1 mW</span><span class="bar"><i class="b1" style="width:55.98%"></i></span><span class="v1">4,296.9 mW</span></div>
 <div class="wl-d"><b>−44.0%</b><span>−3,378.2 mW</span></div>
 <div class="wl-h"><b><span data-a="13.5 h" data-f="16.2 h">13.5 h</span></b><span>from <span data-a="7.5 h" data-f="9.1 h">7.5 h</span></span></div>
 <div class="wl-g"><b>+78.6%</b><span><span data-a="+5.9 h" data-f="+7.1 h">+5.9 h</span></span></div>
 </div>
 <div class="wl">
-<div class="wl-n"><b>1080p60 H.264, NV12 scanout</b><span>KWin 6.8, 0.0 GPU IRQ/s, <code>bl=66</code></span></div>
+<div class="wl-n"><b>mpv 1080p60 H.264, GPU to NV12 plane</b><span><code>vo=gpu</code> to <code>dmabuf-wayland</code>, one run each</span></div>
 <div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">8,365.7 mW</span><span class="bar"><i class="b1" style="width:59.18%"></i></span><span class="v1">4,950.9 mW</span></div>
 <div class="wl-d"><b>−40.8%</b><span>−3,414.8 mW</span></div>
 <div class="wl-h"><b><span data-a="11.7 h" data-f="14.1 h">11.7 h</span></b><span>from <span data-a="6.9 h" data-f="8.3 h">6.9 h</span></span></div>
 <div class="wl-g"><b>+69.0%</b><span><span data-a="+4.8 h" data-f="+5.7 h">+4.8 h</span></span></div>
+</div>
+<div class="wl">
+<div class="wl-n"><b>mpv 1080p60, stock to patched KWin</b><span>identical player, NV12 plane; 4 blocks, ±18 mW</span></div>
+<div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">6,241.3 mW</span><span class="bar"><i class="b1" style="width:77.97%"></i></span><span class="v1">4,866.2 mW</span></div>
+<div class="wl-d"><b>−22.0%</b><span>−1,375 mW</span></div>
+<div class="wl-h"><b><span data-a="11.9 h" data-f="14.3 h">11.9 h</span></b><span>from <span data-a="9.3 h" data-f="11.2 h">9.3 h</span></span></div>
+<div class="wl-g"><b>+28.3%</b><span><span data-a="+2.6 h" data-f="+3.2 h">+2.6 h</span></span></div>
+</div>
+<div class="wl">
+<div class="wl-n"><b>Sway 1080p60, scale 1.75</b><span>wlroots 0.19.3 patched, 119.8 to 0.0 GPU IRQ/s</span></div>
+<div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">5,402.7 mW</span><span class="bar"><i class="b1" style="width:88.02%"></i></span><span class="v1">4,755.6 mW</span></div>
+<div class="wl-d"><b>−12.0%</b><span>−647.1 mW</span></div>
+<div class="wl-h"><b><span data-a="12.2 h" data-f="14.6 h">12.2 h</span></b><span>from <span data-a="10.7 h" data-f="12.9 h">10.7 h</span></span></div>
+<div class="wl-g"><b>+13.6%</b><span><span data-a="+1.5 h" data-f="+1.8 h">+1.5 h</span></span></div>
+</div>
+<div class="wl">
+<div class="wl-n"><b>Helium, animated page</b><span>page animation at 60 Hz, 118.6 to 59.4 swaps/s</span></div>
+<div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">5,664.2 mW</span><span class="bar"><i class="b1" style="width:75.17%"></i></span><span class="v1">4,257.8 mW</span></div>
+<div class="wl-d"><b>−24.8%</b><span>−1,406 mW</span></div>
+<div class="wl-h"><b><span data-a="13.6 h" data-f="16.3 h">13.6 h</span></b><span>from <span data-a="10.2 h" data-f="12.3 h">10.2 h</span></span></div>
+<div class="wl-g"><b>+33.0%</b><span><span data-a="+3.4 h" data-f="+4.1 h">+3.4 h</span></span></div>
+</div>
+<div class="wl">
+<div class="wl-n"><b>Helium, scrolling</b><span>Energy Saver at 60 Hz, 112.9 to 59.5 swaps/s</span></div>
+<div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">6,610.0 mW</span><span class="bar"><i class="b1" style="width:78.69%"></i></span><span class="v1">5,201.7 mW</span></div>
+<div class="wl-d"><b>−21.3%</b><span>−1,408 mW</span></div>
+<div class="wl-h"><b><span data-a="11.1 h" data-f="13.4 h">11.1 h</span></b><span>from <span data-a="8.7 h" data-f="10.5 h">8.7 h</span></span></div>
+<div class="wl-g"><b>+27.1%</b><span><span data-a="+2.4 h" data-f="+2.9 h">+2.4 h</span></span></div>
+</div>
+<div class="wl">
+<div class="wl-n"><b>Helium 1080p60 H.264, CPU to AVD</b><span>AVD is the stock behaviour</span></div>
+<div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">6,304.2 mW</span><span class="bar"><i class="b1" style="width:93.79%"></i></span><span class="v1">5,912.8 mW</span></div>
+<div class="wl-d"><b>−6.2%</b><span>−391 mW</span></div>
+<div class="wl-h"><b><span data-a="9.8 h" data-f="11.8 h">9.8 h</span></b><span>from <span data-a="9.2 h" data-f="11.0 h">9.2 h</span></span></div>
+<div class="wl-g"><b>+6.6%</b><span><span data-a="+0.6 h" data-f="+0.7 h">+0.6 h</span></span></div>
+</div>
+<div class="wl">
+<div class="wl-n"><b>1080p30 encode, OpenH264 to AVE</b><span>v9 <code>apple-ave</code>, 0.79 to 0.27 busy cores</span></div>
+<div class="wl-p"><span class="bar"><i class="b0"></i></span><span class="v0">3,842.1 mW</span><span class="bar"><i class="b1" style="width:94.71%"></i></span><span class="v1">3,638.7 mW</span></div>
+<div class="wl-d"><b>−5.3%</b><span>−203.4 mW</span></div>
+<div class="wl-h"><b><span data-a="15.9 h" data-f="19.1 h">15.9 h</span></b><span>from <span data-a="15.0 h" data-f="18.1 h">15.0 h</span></span></div>
+<div class="wl-g"><b>+5.6%</b><span><span data-a="+0.8 h" data-f="+1.0 h">+0.8 h</span></span></div>
 </div>
 <div class="wl">
 <div class="wl-n"><b>Windowed animation</b><span>KWin pacing + Interchange</span></div>
@@ -347,6 +431,24 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
 </div>
 </section>
 
+<section aria-labelledby="s-ff">
+  <div class="sh">
+    <h2 id="s-ff">Firefox video, step by step</h2>
+    <p>Each step is a separate A/B with its own baseline, so the savings do not add up exactly. Between sessions the same configuration moved by 100 mW (4K30) and 256 mW (1080p60). Frame rate was not logged in these runs.</p>
+  </div>
+  <div class="pair">
+<div class="ab"><div class="ab-h"><h3>In-page 1080p60 H.264</h3><span class="pill win">8.32 to 4.39 W</span></div><ol class="steps">
+<li><div class="lv-l"><span>NV12 underlay</span><b>−2,018.2<small> mW</small></b></div><p>Video on its own plane; GPU interrupts fall from 1,906 to 0.1 per second</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>8,318.0 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>6,299.8 mW</b></div><div class="cr-t"><i style="width:75.74%"></i></div></div></div></li>
+<li><div class="lv-l"><span>Empty-frame skip</span><b>−1,220.1<small> mW</small></b></div><p><code>KWIN_SKIP_EMPTY_FRAMES=1</code></p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,317.9 mW</b></div><div class="cr-t"><i style="width:75.95%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>5,097.8 mW</b></div><div class="cr-t"><i style="width:61.29%"></i></div></div></div></li>
+<li><div class="lv-l"><span>AVD off between frames</span><b>−455.0<small> mW</small></b></div><p><code>apple-avd</code> idle delay 100 to 2 ms</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>4,842.1 mW</b></div><div class="cr-t"><i style="width:58.21%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,387.1 mW</b></div><div class="cr-t"><i style="width:52.74%"></i></div></div></div></li>
+</ol><p class="fn">The two stock runs differ by 565 mW, so the first step is known to about ±294 mW. The two 2 ms runs differ by 217 mW.</p></div>
+<div class="ab"><div class="ab-h"><h3>Fullscreen 4K30 HEVC</h3><span class="pill win">6.91 to 3.97 W</span></div><ol class="steps">
+<li><div class="lv-l"><span>Empty-frame skip</span><b>−2,322.2<small> mW</small></b></div><p><code>KWIN_SKIP_EMPTY_FRAMES=1</code>, NV12 plane in both arms</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,910.0 mW</b></div><div class="cr-t"><i style="width:83.07%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,587.8 mW</b></div><div class="cr-t"><i style="width:55.16%"></i></div></div></div></li>
+<li><div class="lv-l"><span>AVD off between frames</span><b>−513.7<small> mW</small></b></div><p><code>apple-avd</code> idle delay 100 to 2 ms</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>4,488.1 mW</b></div><div class="cr-t"><i style="width:53.96%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>3,974.4 mW</b></div><div class="cr-t"><i style="width:47.78%"></i></div></div></div></li>
+</ol><p class="fn">The NV12 plane is already in the 6.91 W baseline. Measured separately at fullscreen 1080p60, it saves 1,436.7 mW (±136 mW). On v9 the final KWin build cuts display interrupts from 459.6 to 120.0 per second (−73.9%). Its two runs read 4,965.0 and 4,016.5 mW, so they confirm the effect but not its size.</p></div>
+  </div>
+</section>
+
 <section aria-labelledby="s-attr">
   <div class="sh">
     <h2 id="s-attr">Power attribution</h2>
@@ -369,7 +471,7 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
 <li class="dsp"><div class="rk-l"><span>disp0 DPMS power-off <em>#21</em> <span class="pill opt">Opt-in</span></span><b>−18.7<small> mW</small></b></div><div class="rk-t"><i style="width:7.48%"></i></div></li>
 <li class="plt"><div class="rk-l"><span>Wave C DT <em>#07 #11 #24</em></span><b>−16.1<small> mW</small></b></div><div class="rk-t"><i style="width:6.44%"></i></div></li>
 <li class="ovl"><div class="rk-l"><span>Residual and overlap</span><b>+5.2<small> mW</small></b></div><div class="rk-t"><i style="width:2.08%"></i></div></li>
-</ol><p class="fn">v7 reads 852.1 mW with Bluetooth on. macOS reference: 870 mW (#2838).</p></div>
+</ol><p class="fn">v7 reads 852.1 mW with Bluetooth on. Repeats of the Bluetooth saving give −20.5 to −26.1 mW.</p></div>
 <div class="ab"><div class="ab-h"><h3>120 Hz idle, post-S2R</h3><span class="pill win">−472.2 mW saved</span></div>
 <div class="cmp">
 <div class="cr base"><div class="cr-l"><span>Stock 7.3.0-80</span><b>3,255.4 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div>
@@ -419,18 +521,111 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
 <text class="note" x="290" y="160.2">20.35 mW/Hz</text><text class="note2" x="290" y="177.2">R² 0.9994, fit 24 to 120 Hz</text>
 </svg>
       <div class="readout"><span>0 Hz<b>2,483</b></span><span>2 Hz<b>2,541</b></span><span>24 Hz<b>2,621</b></span><span>60 Hz<b>3,397</b></span><span>120 Hz<b>4,582</b></span></div>
+      <div class="wf-h static"><h3>Static screen by display mode</h3><span>fixed 60 Hz costs <b>+700.6 ± 9.7 mW</b></span></div>
+      <div class="cmp">
+        <div class="cr win"><div class="cr-l"><span>120 Hz ProMotion</span><b>2.42 W</b></div><div class="cr-t"><i style="width:77.52%"></i></div></div>
+        <div class="cr cost"><div class="cr-l"><span>Fixed 60 Hz</span><b>3.12 W</b></div><div class="cr-t"><i style="width:100%"></i></div></div>
+      </div>
+      <p class="fn">The 120 Hz mode drops to about 24 Hz when nothing changes; the fixed mode cannot. The gap is 19.5 mW/Hz over 36 Hz, close to the measured slope. Battery current was not logged in this run.</p>
     </div>
     <div>
       <div class="wf-h"><h3>Live savings</h3><span>each against its own baseline</span></div>
       <ol class="levers">
-<li><div class="lv-l"><span>1080p60 NV12 scanout, KWin 6.8</span><b>−3,414.8<small> mW</small></b></div><div class="rk-t"><i style="width:97.57%"></i></div><div class="chips"><span>8,365.7 to 4,950.9 mW</span><span>0.0 GPU IRQ/s</span><span>Sway −3,373.8 mW</span></div></li>
-<li><div class="lv-l"><span>4K30 HEVC NV12 scanout, KWin 6.8</span><b>−3,378.2<small> mW</small></b></div><div class="rk-t"><i style="width:96.52%"></i></div><div class="chips"><span>7,675.1 to 4,296.9 mW</span><span>0.0 GPU IRQ/s</span><span>Sway −2,880.7 mW</span></div></li>
+<li><div class="lv-l"><span>mpv 1080p60, GPU output to NV12 plane</span><b>−3,414.8<small> mW</small></b></div><div class="rk-t"><i style="width:97.57%"></i></div><div class="chips"><span>8,365.7 to 4,950.9 mW</span><span>743 to 0 GPU IRQ/s</span><span>Sway −3,373.8 mW</span></div></li>
+<li><div class="lv-l"><span>mpv 4K30 HEVC, GPU output to NV12 plane</span><b>−3,378.2<small> mW</small></b></div><div class="rk-t"><i style="width:96.52%"></i></div><div class="chips"><span>7,675.1 to 4,296.9 mW</span><span>376 to 0 GPU IRQ/s</span><span>Sway −2,880.7 mW</span></div></li>
+<li><div class="lv-l"><span>mpv 1080p60, stock to patched KWin</span><b>−1,375<small> mW</small></b></div><div class="rk-t"><i style="width:39.29%"></i></div><div class="chips"><span>±18 mW, four blocks</span><span>6,241.3 to 4,866.2 mW</span><span>120 to 0 GPU IRQ/s</span></div></li>
 <li><div class="lv-l"><span>KWin pacing + Interchange</span><b>−1,260.5<small> mW</small></b></div><div class="rk-t"><i style="width:36.01%"></i></div><div class="chips"><span>3,382.3 mW after</span><span>55.0 fps</span></div></li>
 <li><div class="lv-l"><span>KWin 60 Hz idle pacing</span><b>−1,152.4<small> mW</small></b></div><div class="rk-t"><i style="width:32.93%"></i></div><div class="chips"><span>4,642.8 to 3,490.4 mW</span><span>117.8 to 58.5 fps</span></div></li>
 <li><div class="lv-l"><span>4K30 HEVC, SW to AVD decode</span><b>−1,028.9<small> mW</small></b></div><div class="rk-t"><i style="width:29.40%"></i></div><div class="chips"><span>4,450.5 to 3,421.6 mW</span><span><code>bl=71</code></span></div></li>
-<li><div class="lv-l"><span>Sway Interchange, 120 Hz</span><b>−123.8<small> mW</small></b></div><div class="rk-t"><i style="width:3.54%"></i></div><div class="chips"><span>5,207.6 to 5,083.9 mW full</span><span>−65.4 to −396.2 mW partial</span></div></li>
+<li><div class="lv-l"><span>Sway at scale 1.75, patched wlroots 0.19.3</span><b>−647.1<small> mW</small></b></div><div class="rk-t"><i style="width:18.49%"></i></div><div class="chips"><span>±11.7 mW</span><span>119.8 to 0.0 GPU IRQ/s</span><span>XR24 to NV12</span><span>3.8 V rail −364.8 mW</span></div></li>
+<li><div class="lv-l"><span>AVD off between frames, decode only</span><b>−513.8<small> mW</small></b></div><div class="rk-t"><i style="width:14.68%"></i></div><div class="chips"><span>4K30 HEVC</span><span>1080p60 −439.8 mW</span></div></li>
+<li><div class="lv-l"><span>Sway Interchange, 120 Hz</span><b>−123.8<small> mW</small></b></div><div class="rk-t"><i style="width:3.54%"></i></div><div class="chips"><span>5,207.6 to 5,083.9 mW</span><span>one run</span><span>−47.7 mW partial at 60 Hz</span></div></li>
       </ol>
-      <p class="fn">About 71 mW of Interchange's extra 108 mW in KWin is the frame-rate difference (58.5 against 55.0 fps). #09 keeps <code>pmp-avd-sys</code> at <code>off-0</code> during live 4K30 decode; headless software against hardware decode saves 1,510.8 mW.</p>
+      <p class="fn">About 71 mW of Interchange's extra 108 mW in KWin is the frame-rate difference (58.5 against 55.0 fps). #09 keeps <code>pmp-avd-sys</code> at <code>off-0</code> during live 4K30 decode; headless software against hardware decode saves 1,510.8 mW. The mpv plane rows also change mpv's own video output; the stock against patched KWin row isolates the compositor.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="s-hel">
+  <div class="sh">
+    <h2 id="s-hel">Helium browser</h2>
+    <p>Helium on Chromium 159, Linux v9. Mirrored A/B runs, with the bars on one scale.</p>
+  </div>
+  <div class="pair">
+<div class="ab"><div class="ab-h"><h3>Pages</h3><span class="pill win">Opt-in flags</span></div><ol class="steps">
+<li><div class="lv-l"><span>Page animation at 60 Hz</span><b>−1,406<small> mW</small></b></div><p><code>ThrottleMainFrameTo60Hz</code>; 118.6 to 59.4 swaps per second</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>5,664.2 mW</b></div><div class="cr-t"><i style="width:85.69%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,257.8 mW</b></div><div class="cr-t"><i style="width:64.41%"></i></div></div></div></li>
+<li><div class="lv-l"><span>Scrolling at 60 Hz</span><b>−1,408<small> mW</small></b></div><p>Energy Saver with <code>--energy-saver-fps-limit=60</code>; 112.9 to 59.5 swaps per second</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,610.0 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>5,201.7 mW</b></div><div class="cr-t"><i style="width:78.69%"></i></div></div></div></li>
+<li><div class="lv-l"><span>Timers in embedded frames</span><b>−287<small> mW</small></b></div><p><code>ThrottleUnimportantFrameTimers</code>, six cross-origin frames; 1,189 to 249 timer runs per second</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>3,476.2 mW</b></div><div class="cr-t"><i style="width:52.59%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>3,188.9 mW</b></div><div class="cr-t"><i style="width:48.24%"></i></div></div></div></li>
+</ol><p class="fn">Equal runs differ by at most 19, 90 and 42 mW.</p></div>
+    <div>
+<div class="ab"><div class="ab-h"><h3>Fullscreen 1080p60 video</h3><span class="pill win">AVD by default</span></div><ol class="steps">
+<li><div class="lv-l"><span>Hardware decoding, H.264</span><b>−391<small> mW</small></b></div><p>Stock Helium uses AVD without any flag, at 60 interrupts per second; 1.10 to 0.44 busy cores</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Forced CPU decoding</span><b>6,304.2 mW</b></div><div class="cr-t"><i style="width:95.37%"></i></div></div><div class="cr win"><div class="cr-l"><span>Stock, AVD</span><b>5,912.8 mW</b></div><div class="cr-t"><i style="width:89.45%"></i></div></div></div></li>
+<li><div class="lv-l"><span>H.264 in place of AV1</span><b>−631<small> mW</small></b></div><p>AV1 has no decoder in AVD, so it runs on the CPU</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>AV1, CPU</span><b>6,365.1 mW</b></div><div class="cr-t"><i style="width:96.30%"></i></div></div><div class="cr win"><div class="cr-l"><span>H.264, AVD</span><b>5,734.1 mW</b></div><div class="cr-t"><i style="width:86.75%"></i></div></div></div></li>
+</ol><p class="fn">Equal runs differ by at most 71 and 150 mW. The GPU still composites the video, at about 230 interrupts per second.</p></div>
+      <h4>Not resolved</h4>
+      <ol class="nulls">
+<li><span>VP9 against H.264, both on AVD<small>Equal runs differ by up to 150 mW</small></span><b>+33 mW</b></li>
+<li><span>Timer limit in fullscreen video<small>500 to 9.9 timer runs per second; equal runs differ by up to 182 mW</small></span><b>−124 mW</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="s-enc">
+  <div class="sh">
+    <h2 id="s-enc">Video encoder</h2>
+    <p>The v8 driver held a 583.5 mW performance vote for the whole session. The v9 driver requests it only when the load needs it.</p>
+  </div>
+  <div class="pair">
+    <div>
+      <div class="wf-h"><h3>H.264 encoding power</h3><span>software and hardware</span></div>
+      <ol class="steps">
+<li><div class="lv-l"><span>720p30, 1.5 Mbit/s</span><b>−608<small> mW against v8</small></b></div><p>Level with software: −20.3 mW, inside the 27 mW run-to-run spread; 0.69 to 0.16 busy cores</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>OpenH264</span><b>3,513.5 mW</b></div><div class="cr-t"><i style="width:85.66%"></i></div></div><div class="cr cost"><div class="cr-l"><span><code>apple-ave</code>, v8</span><b>4,101.5 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span><code>apple-ave</code>, v9</span><b>3,493.2 mW</b></div><div class="cr-t"><i style="width:85.17%"></i></div></div></div></li>
+<li><div class="lv-l"><span>1080p30, 3 Mbit/s</span><b>−203.4<small> mW against software</small></b></div><p>3.8 V rail −164.3 mW; 0.79 to 0.27 busy cores</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>OpenH264</span><b>3,842.1 mW</b></div><div class="cr-t"><i style="width:93.68%"></i></div></div><div class="cr win"><div class="cr-l"><span><code>apple-ave</code>, v9</span><b>3,638.7 mW</b></div><div class="cr-t"><i style="width:88.72%"></i></div></div></div></li>
+      </ol>
+      <p class="fn">The v8 bar comes from an earlier boot; the software reference moved by 4.3 mW between the two. Picture quality was not compared.</p>
+    </div>
+    <div>
+      <div class="wf-h"><h3>Performance vote by load</h3><span>v9, one run each</span></div>
+      <ol class="nulls">
+<li><span>720p30<small>30.08 fps, 3,498.2 mW</small></span><span class="pill ok">Off</span></li>
+<li><span>1080p30<small>30.17 fps, 3,624.9 mW</small></span><span class="pill ok">Off</span></li>
+<li><span>1080p60<small>60.18 fps, 4,577.6 mW</small></span><span class="pill opt">On</span></li>
+<li><span>4K30<small>29.98 fps, 5,141.5 mW</small></span><span class="pill opt">On</span></li>
+      </ol>
+      <p class="fn"><code>pmp-venc-sys</code> is back at <code>off-0</code> 3 s after every encode.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="s-desk">
+  <div class="sh">
+    <h2 id="s-desk">Desktop and radio</h2>
+    <p>Isolated A/B results. Bars share one scale.</p>
+  </div>
+  <div class="pair">
+    <div>
+      <div class="wf-h"><h3>Costs</h3><span>power added</span></div>
+      <ol class="rank">
+<li class="cost"><div class="rk-l"><span>Keyboard backlight, 100%</span><b>+1,499.9<small> mW</small></b></div><div class="rk-t"><i style="width:99.99%"></i></div><p>One run per level</p></li>
+<li class="cost"><div class="rk-l"><span>Keyboard backlight, 50%</span><b>+743.9<small> mW</small></b></div><div class="rk-t"><i style="width:49.59%"></i></div><p>Off the 3.8 V rail, as was the +440 mW seen for about 30 s after wake. Likely cause; the LEDs were not logged in that capture</p></li>
+<li class="cost"><div class="rk-l"><span>Wi-Fi power save lost by <code>tuned</code></span><b>+222.0<small> mW</small></b></div><div class="rk-t"><i style="width:14.80%"></i></div><p>±0.3 mW. Leaving Power Saver turns it off and does not restore it</p></li>
+      </ol>
+    </div>
+    <div>
+      <div class="wf-h"><h3>Savings</h3><span>power removed</span></div>
+      <ol class="rank">
+<li class="save"><div class="rk-l"><span><code>foot</code> in place of <code>kitty</code></span><b>−869.3<small> mW</small></b></div><div class="rk-t"><i style="width:57.95%"></i></div><p>60 Hz fast output, one block. 3.8 V rail −290.7 mW; GPU interrupts 242 to 124 per second</p></li>
+<li class="save"><div class="rk-l"><span>BlueZ scan settings, Bluetooth on</span><b>−20.0<small> mW</small></b></div><div class="rk-t"><i style="width:1.33%"></i></div><p>±1.2 mW. ChromeOS scan interval and <code>FastConnectable=false</code></p></li>
+      </ol>
+      <h4>Tested, no saving found</h4>
+      <ol class="nulls">
+<li><span>GPU Fender delay, 40 to 2 ms<small>24 Hz and 60 Hz; halves −7.1 to +7.7 mW</small></span><b>+0.3, +3.3 mW</b></li>
+<li><span><code>teo</code> against <code>menu</code> cpuidle<small>1080p60 video</small></span><b>−2.5 mW</b></li>
+<li><span><code>lazy</code> against <code>full</code> preemption<small>1080p60 video; both halves +15.2 mW</small></span><b>+15.2 mW</b></li>
+<li><span>Adaptive sync on a static screen<small>Run-to-run spread 16.3 mW</small></span><b>+2.7 mW</b></li>
+<li><span><code>sta_pm_sc_offload</code><small>Wi-Fi firmware already keeps it active about 99% of the time</small></span><b>Nothing to gain</b></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -456,19 +651,30 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
 <tr><td class="ref">#27</td><td>APSC snooze restore</td><td class="eff win">−32.3 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#03</td><td>PCIe L1.2 across S2R</td><td class="eff win">−14.5 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#30 #31 #34</td><td>Wake hygiene</td><td class="eff">0 timeouts</td><td class="note">5/5 S2R</td><td><span class="pill ok">Verified</span></td></tr>
-<tr class="grp"><th colspan="5" scope="rowgroup">CPU, GPU, Wi-Fi</th></tr>
+<tr class="grp"><th colspan="5" scope="rowgroup">CPU, GPU, radio</th></tr>
 <tr><td class="ref">#04</td><td>E-core floor</td><td class="eff win">−850.1 mW</td><td class="note"><span class="pill opt">Tradeoff</span> E-core 64M DRAM 170 to 484 ns</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#25</td><td>P-core clock weight</td><td class="eff win">−527.3 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#28</td><td>GPU low-power cap</td><td class="eff win">−6.52 W</td><td class="note">+33.1% perf/W at 76.5% throughput</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#32 v2 #33</td><td>Wi-Fi PM2</td><td class="eff win">−127.5 mW</td><td class="note">streaming; 50/50, 0% loss, p99 5.73 ms</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td>BlueZ scan settings</td><td class="eff win">−20.0 mW</td><td class="note">Bluetooth stays on</td><td><span class="pill ok">Verified</span></td></tr>
 <tr class="grp"><th colspan="5" scope="rowgroup">Display, media, telemetry</th></tr>
-<tr><td class="ref">—</td><td>NV12 direct scanout (Sway + KWin)</td><td class="eff win">−3,414.8 mW</td><td class="note">1080p60 KWin 0.0 GPU IRQ/s; 4K30 −3,378.2 mW; Sway unpatched</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">—</td><td>KWin adaptive pacing</td><td class="eff win">−1,152.4 mW</td><td class="note"></td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">—</td><td>Mesa G13S Interchange</td><td class="eff win">−123.8 mW</td><td class="note">full; −65 to −396 mW partial</td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">—</td><td><code>mpv hwdec=auto-safe</code></td><td class="eff win">−1,028.9 mW</td><td class="note">4K; −473.0 mW 1080p</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td>KWin NV12 underlay</td><td class="eff win">−2,018.2 mW</td><td class="note">Firefox in-page 1080p60; −1,375 ± 18 mW mpv fullscreen</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref none">—</td><td>KWin empty-frame skip</td><td class="eff win">−2,322.2 mW</td><td class="note">Firefox 4K30 fullscreen; −1,220.1 mW in-page 1080p60</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref none">—</td><td>KWin adaptive pacing</td><td class="eff win">−1,152.4 mW</td><td class="note"></td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref none">—</td><td>wlroots 0.19.3 scanout, two patches</td><td class="eff win">−647.1 mW</td><td class="note">scale 1.75; 0 wrong pictures in 24 offline scenes, 8 with stock</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td>AVD off between frames</td><td class="eff win">−513.7 mW</td><td class="note">Firefox 4K30 fullscreen; −455.0 mW in-page 1080p60</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td><code>apple-ave</code> vote on demand</td><td class="eff win">−608 mW</td><td class="note">720p30 encode, v9 against v8; −203.4 mW against OpenH264 at 1080p30</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td>Mesa G13S Interchange</td><td class="eff win">−123.8 mW</td><td class="note">full screen at 120 Hz, one run</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref none">—</td><td><code>mpv hwdec=auto-safe</code></td><td class="eff win">−1,028.9 mW</td><td class="note">4K; −473.0 mW 1080p</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#09</td><td>AVD core/perf split</td><td class="eff"><code>off-0</code></td><td class="note"><code>pmp-avd-sys</code> during 4K30 decode</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#16</td><td>SMC PDBR</td><td class="eff">live hwmon</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#10</td><td>CLPC zETM</td><td class="eff">clean</td><td class="note"><code>low-power</code> toggle</td><td><span class="pill boot">Booted</span></td></tr>
+<tr class="grp"><th colspan="5" scope="rowgroup">Helium browser</th></tr>
+<tr><td class="ref none">—</td><td>Page animation at 60 Hz</td><td class="eff win">−1,406 mW</td><td class="note">animated page</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref none">—</td><td>Energy Saver at 60 Hz</td><td class="eff win">−1,408 mW</td><td class="note">scrolling</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref none">—</td><td>Embedded frame timers</td><td class="eff win">−287 mW</td><td class="note">six cross-origin frames</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref none">—</td><td>AVD decoding</td><td class="eff win">−391 mW</td><td class="note">stock behaviour, against CPU decoding</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td>Fullscreen timer limit</td><td class="eff">unclear</td><td class="note">−124 mW with a 182 mW spread</td><td><span class="pill mut">Unresolved</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -483,16 +689,24 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
       <div class="gate"><strong class="win">60/60</strong><div><h3>Regression suite, v5 after 5× S2R</h3>
         <div class="chips"><span>0 AER or faults</span><span>0.000% late 120 Hz frames</span><span>SLC 65.05 GB/s, +0.4%</span><span>6P DRAM 97.86 GB/s, 0.0%</span></div>
         <p>All 12 flags are intentional <code>pmp-floor</code> tradeoffs.</p></div></div>
-      <div class="gate"><strong>14/18</strong><div><h3>Mesa G13S Interchange stress, v6 + v7</h3>
-        <div class="seg" role="img" aria-label="14 pass, 3 refused, 1 fail"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
-        <p><b>14</b> pass with <b>0</b> GPU faults, including the 101 s storm, sRGB and 8K. <b>3</b> refused cleanly: storage, spill, feedback. <b>1</b> fails: <code>GL_R32UI</code> format reinterpretation.</p>
-        <p><span class="pill opt">Opt-in until fixed</span></p></div></div>
+      <div class="gate"><strong class="win">18/18</strong><div><h3>Mesa G13S Interchange stress, patches 0001 to 0005</h3>
+        <div class="chips"><span>0 GPU faults</span><span>Stale-pixel probe passes</span><span>Eight-target probe passes</span></div>
+        <p>Run on an older Mesa base; repeat on <code>main</code>. <span class="pill opt">Opt-in until then</span></p></div></div>
       <div class="gate"><strong class="win">50/50</strong><div><h3>Wi-Fi, v7</h3>
         <div class="chips"><span>0% loss</span><span>p50 5.06 ms</span><span>p99 5.73 ms</span><span>max 6.91 ms</span></div></div></div>
+      <div class="gate"><strong>851</strong><div><h3>Screen-off idle on v9, mW</h3>
+        <div class="chips"><span>872.2 mW with Bluetooth on</span><span>minimum 801.1 mW</span></div>
+        <p>One run per state, with the sensors read four times a second. v7 read 819.1 and 852.1 mW in a separate session.</p></div></div>
     </div>
     <div>
+      <div class="gate"><strong class="win">0</strong><div><h3>Failed AVD resumes in 50,000</h3>
+        <div class="chips"><span>median 1.02 ms</span><span>max 6.49 ms</span><span>5,234 gated frames bit-exact</span></div>
+        <p>Endurance run of the loadable module on v8.</p></div></div>
+      <div class="gate"><strong class="win">5/5</strong><div><h3>Deep sleep cycles, v9</h3>
+        <div class="chips"><span>0 kernel faults</span><span>AVD bit-exact after wake</span><span>AVE encodes after wake</span></div>
+        <p>Built-in AVD passed 3,000 resumes before sleep (median 1.019 ms) and 1,000 after (1.015 ms). H.264, HEVC, VP9 and mixed streams are bit-exact; 4K60 was checked for speed only.</p></div></div>
       <div class="gate"><strong class="win">0</strong><div><h3>Critical cross-board blockers</h3><p><b>2</b> high guards before upstream: scope #02 to <code>apple,t6000</code>, and keep Interchange opt-in. Physical HDMI and USB-C hotplug still needed for #11 and #12.</p></div></div>
-      <div class="gate"><strong>870</strong><div><h3>macOS screen-off reference, mW</h3><p>Issue #2838, indicative. v7 measures <b>852 mW</b> with Bluetooth on and <b>819 mW</b> with it off. No matched same-machine macOS captures exist for active workloads.</p></div></div>
+      <div class="gate"><strong>870</strong><div><h3>macOS screen-off, mW</h3><p>One figure from issue #2838, without a capture. Indicative only: no matched macOS measurement exists for this machine, at screen-off or under load.</p></div></div>
     </div>
   </div>
 </section>
