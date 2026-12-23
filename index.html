@@ -438,7 +438,7 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
   </div>
   <div class="pair">
 <div class="ab"><div class="ab-h"><h3>In-page 1080p60 H.264</h3><span class="pill win">8.32 to 4.39 W</span></div><ol class="steps">
-<li><div class="lv-l"><span>NV12 underlay</span><b>−2,018.2<small> mW</small></b></div><p>Video on its own plane; GPU interrupts fall from 1,906 to 0.1 per second</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>8,318.0 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>6,299.8 mW</b></div><div class="cr-t"><i style="width:75.74%"></i></div></div></div></li>
+<li><div class="lv-l"><span>NV12 underlay</span><b>−2,018.2<small> mW</small></b></div><p>Firefox compositor prefs on patched KWin; GPU interrupts fall from 1,906 to 0.1 per second</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>8,318.0 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>6,299.8 mW</b></div><div class="cr-t"><i style="width:75.74%"></i></div></div></div></li>
 <li><div class="lv-l"><span>Empty-frame skip</span><b>−1,220.1<small> mW</small></b></div><p><code>KWIN_SKIP_EMPTY_FRAMES=1</code></p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,317.9 mW</b></div><div class="cr-t"><i style="width:75.95%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>5,097.8 mW</b></div><div class="cr-t"><i style="width:61.29%"></i></div></div></div></li>
 <li><div class="lv-l"><span>AVD off between frames</span><b>−455.0<small> mW</small></b></div><p><code>apple-avd</code> idle delay 100 to 2 ms</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>4,842.1 mW</b></div><div class="cr-t"><i style="width:58.21%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,387.1 mW</b></div><div class="cr-t"><i style="width:52.74%"></i></div></div></div></li>
 </ol><p class="fn">The two stock runs differ by 565 mW, so the first step is known to about ±294 mW. The two 2 ms runs differ by 217 mW.</p></div>
@@ -615,8 +615,8 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
     <div>
       <div class="wf-h"><h3>Savings</h3><span>power removed</span></div>
       <ol class="rank">
-<li class="save"><div class="rk-l"><span><code>foot</code> in place of <code>kitty</code></span><b>−869.3<small> mW</small></b></div><div class="rk-t"><i style="width:57.95%"></i></div><p>60 Hz fast output, one block. 3.8 V rail −290.7 mW; GPU interrupts 242 to 124 per second</p></li>
-<li class="save"><div class="rk-l"><span>BlueZ scan settings, Bluetooth on</span><b>−20.0<small> mW</small></b></div><div class="rk-t"><i style="width:1.33%"></i></div><p>±1.2 mW. ChromeOS scan interval and <code>FastConnectable=false</code></p></li>
+<li class="save"><div class="rk-l"><span><code>foot</code> in place of <code>kitty</code> (3.8 V rail)</span><b>−290.7<small> mW</small></b></div><div class="rk-t"><i style="width:19.38%"></i></div><p>60 Hz fast output, one block. Total system −869.3 mW (rest outside chip rail unexplained); GPU interrupts 242 to 124 per second</p></li>
+<li class="save"><div class="rk-l"><span>BlueZ config, Bluetooth on</span><b>−20.0<small> mW</small></b></div><div class="rk-t"><i style="width:1.33%"></i></div><p>±1.2 mW. <code>FastConnectable=false</code> with ChromeOS LE scan values (changed together; cause not isolated)</p></li>
       </ol>
       <h4>Tested, no saving found</h4>
       <ol class="nulls">
@@ -652,13 +652,13 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
 <tr><td class="ref">#03</td><td>PCIe L1.2 across S2R</td><td class="eff win">−14.5 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#30 #31 #34</td><td>Wake hygiene</td><td class="eff">0 timeouts</td><td class="note">5/5 S2R</td><td><span class="pill ok">Verified</span></td></tr>
 <tr class="grp"><th colspan="5" scope="rowgroup">CPU, GPU, radio</th></tr>
-<tr><td class="ref">#04</td><td>E-core floor</td><td class="eff win">−850.1 mW</td><td class="note"><span class="pill opt">Tradeoff</span> E-core 64M DRAM 170 to 484 ns</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref">#04</td><td>E-core floor</td><td class="eff win">−850.1 mW*</td><td class="note"><span class="pill opt">Tradeoff</span> Full stack vs stock; E-core 64M DRAM 170 to 484 ns</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#25</td><td>P-core clock weight</td><td class="eff win">−527.3 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#28</td><td>GPU low-power cap</td><td class="eff win">−6.52 W</td><td class="note">+33.1% perf/W at 76.5% throughput</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#32 v2 #33</td><td>Wi-Fi PM2</td><td class="eff win">−127.5 mW</td><td class="note">streaming; 50/50, 0% loss, p99 5.73 ms</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref none">—</td><td>BlueZ scan settings</td><td class="eff win">−20.0 mW</td><td class="note">Bluetooth stays on</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td>BlueZ config</td><td class="eff win">−20.0 mW</td><td class="note">Bluetooth stays on; FastConnectable + LE scan changed together</td><td><span class="pill ok">Verified</span></td></tr>
 <tr class="grp"><th colspan="5" scope="rowgroup">Display, media, telemetry</th></tr>
-<tr><td class="ref none">—</td><td>KWin NV12 underlay</td><td class="eff win">−2,018.2 mW</td><td class="note">Firefox in-page 1080p60; −1,375 ± 18 mW mpv fullscreen</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref none">—</td><td>KWin NV12 underlay</td><td class="eff win">−1,375 ± 18 mW</td><td class="note">Stock vs patched KWin (mpv); Firefox in-page −2,018.2 mW with prefs</td><td><span class="pill opt">Opt-in</span></td></tr>
 <tr><td class="ref none">—</td><td>KWin empty-frame skip</td><td class="eff win">−2,322.2 mW</td><td class="note">Firefox 4K30 fullscreen; −1,220.1 mW in-page 1080p60</td><td><span class="pill opt">Opt-in</span></td></tr>
 <tr><td class="ref none">—</td><td>KWin adaptive pacing</td><td class="eff win">−1,152.4 mW</td><td class="note"></td><td><span class="pill opt">Opt-in</span></td></tr>
 <tr><td class="ref none">—</td><td>wlroots 0.19.3 scanout, two patches</td><td class="eff win">−647.1 mW</td><td class="note">scale 1.75; 0 wrong pictures in 24 offline scenes, 8 with stock</td><td><span class="pill ok">Verified</span></td></tr>
@@ -691,7 +691,7 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
         <p>All 12 flags are intentional <code>pmp-floor</code> tradeoffs.</p></div></div>
       <div class="gate"><strong class="win">18/18</strong><div><h3>Mesa G13S Interchange stress, patches 0001 to 0005</h3>
         <div class="chips"><span>0 GPU faults</span><span>Stale-pixel probe passes</span><span>Eight-target probe passes</span></div>
-        <p>Run on an older Mesa base; repeat on <code>main</code>. <span class="pill opt">Opt-in until then</span></p></div></div>
+        <p>Run on an older Mesa base; rebuild and run conformance on <code>aurora-wip</code> before sending.</p></div></div>
       <div class="gate"><strong class="win">50/50</strong><div><h3>Wi-Fi, v7</h3>
         <div class="chips"><span>0% loss</span><span>p50 5.06 ms</span><span>p99 5.73 ms</span><span>max 6.91 ms</span></div></div></div>
       <div class="gate"><strong>851</strong><div><h3>Screen-off idle on v9, mW</h3>
@@ -705,7 +705,7 @@ if(!getComputedStyle(document.documentElement).getPropertyValue('--foreground').
       <div class="gate"><strong class="win">5/5</strong><div><h3>Deep sleep cycles, v9</h3>
         <div class="chips"><span>0 kernel faults</span><span>AVD bit-exact after wake</span><span>AVE encodes after wake</span></div>
         <p>Built-in AVD passed 3,000 resumes before sleep (median 1.019 ms) and 1,000 after (1.015 ms). H.264, HEVC, VP9 and mixed streams are bit-exact; 4K60 was checked for speed only.</p></div></div>
-      <div class="gate"><strong class="win">0</strong><div><h3>Critical cross-board blockers</h3><p><b>2</b> high guards before upstream: scope #02 to <code>apple,t6000</code>, and keep Interchange opt-in. Physical HDMI and USB-C hotplug still needed for #11 and #12.</p></div></div>
+      <div class="gate"><strong class="win">0</strong><div><h3>Critical cross-board blockers</h3><p><b>2</b> checks before upstream: validate #02's channel registers on M1 Max/Ultra (gate-free, per Aurora rules), and run Mesa conformance on <code>aurora-wip</code> without an opt-in switch. Physical HDMI and USB-C hotplug still needed for #11 and #12.</p></div></div>
       <div class="gate"><strong>870</strong><div><h3>macOS screen-off, mW</h3><p>One figure from issue #2838, without a capture. Indicative only: no matched macOS measurement exists for this machine, at screen-off or under load.</p></div></div>
     </div>
   </div>
