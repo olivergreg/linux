@@ -336,15 +336,13 @@ tbody tr.grp:first-child th{padding-top:4px}
     </div>
   </div>
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>120 Hz idle</b></div>
+    <div class="cell-h"><b>Desktop idle (v9)</b><small>bl=28, batt</small></div>
     <div class="cell-v">
-      <div class="cell-col"><small>Before</small><span class="bval">3.26</span></div>
-      <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
-      <div class="cell-col"><small>After</small><span class="aval">2.78 W</span></div>
+      <div class="cell-col"><small>8-arm median (min 2.20)</small><span class="aval">2.21 W</span></div>
     </div>
     <div class="cell-f">
-      <span class="pill win">−15%</span>
-      <span class="hrs"><span data-a="17.8" data-f="21.4">17.8</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg><span data-a="20.8 h" data-f="25.0 h">20.8 h</span></span>
+      <span class="pill win"><span data-a="26.1 h" data-f="31.5 h">26.1 h</span></span>
+      <span class="hrs">greeter 3.26 to 2.78 W (−15%)</span>
     </div>
   </div>
   <div class="cell" role="listitem">
@@ -426,6 +424,7 @@ tbody tr.grp:first-child th{padding-top:4px}
 </div>
 
 <div class="ticker">
+  <span><b>2.20 W</b> min desktop idle (<span data-a="26.3 h" data-f="31.6 h">26.3 h</span>)</span>
   <span><b>819 mW</b> screen-off idle</span>
   <span><b>56,000+</b> AVD resumes, 0 failed</span>
   <span><b>18/18</b> Mesa Interchange</span>
@@ -627,7 +626,8 @@ tbody tr.grp:first-child th{padding-top:4px}
           <ol class="rank"><li class="save"><div class="rk-l"><span><code>foot</code> vs <code>kitty</code> (R38) <span class="pill own ups">Userspace</span></span><b>−291<small> mW</small></b></div><div class="rk-t"><i style="width:19.38%"></i></div><p>Total −869 mW; GPU IRQ 242 to 124/s</p></li>
 <li class="save"><div class="rk-l"><span>BlueZ config, BT on <span class="pill own ups">BlueZ</span></span><b>−20<small> mW</small></b></div><div class="rk-t"><i style="width:1.33%"></i></div><p>±1.2 mW</p></li></ol>
           <h4>No saving</h4>
-          <ol class="nulls"><li><span>GPU Fender 40 to 2 ms</span><b>+0.3 / +3.3 mW</b></li>
+          <ol class="nulls"><li><span>GL9755 SDXC D3hot (#7700)</span><b>+3.1 ± 6.0 mW (L1.2 active)</b></li>
+<li><span>GPU Fender 40 to 2 ms</span><b>+0.3 / +3.3 mW</b></li>
 <li><span><code>teo</code> vs <code>menu</code> cpuidle</span><b>−2.5 mW</b></li>
 <li><span><code>lazy</code> vs <code>full</code> preempt</span><b>+15.2 mW</b></li>
 <li><span>Static adaptive sync</span><b>+2.7 mW</b></li>
