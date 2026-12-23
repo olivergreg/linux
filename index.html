@@ -96,22 +96,25 @@ h1{font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.028em}
 .band.mix .band-t .dot{background:var(--vio)}
 .band.ups .band-t .dot{background:var(--sky)}
 
-/* 4-up KPI strip */
+/* 4-up / 5-up KPI strip */
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
-.cell{padding:16px 18px 15px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:9px}
+.strip.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cell{padding:15px 15px 14px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
 .cell:last-child{border-right:0}
 .cell-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
-.cell-h b{font-size:13.5px;font-weight:640;line-height:1.25}
-.cell-h small{font-size:11px;color:var(--soft);white-space:nowrap}
-.cell-v{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cell-h b{font-size:13px;font-weight:640;line-height:1.25}
+.cell-h small{font-size:10.5px;color:var(--soft);white-space:nowrap}
+.cell-v{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .cell-col{display:flex;flex-direction:column;gap:2px}
-.cell-col small{font-size:11px;color:var(--soft);line-height:1}
-.cell-col .bval{font-size:19px;font-weight:600;color:var(--soft);line-height:1.1;letter-spacing:-.02em}
-.cell-col .aval{font-size:28px;font-weight:720;color:var(--ink);line-height:1.05;letter-spacing:-.03em}
-.cell-arr{width:13px;height:13px;color:var(--soft);opacity:.7;align-self:flex-end;margin-bottom:5px;flex:none}
-.cell-f{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:12px;color:var(--soft);flex-wrap:wrap}
+.cell-col small{font-size:10.5px;color:var(--soft);line-height:1}
+.cell-col .bval{font-size:17px;font-weight:600;color:var(--soft);line-height:1.1;letter-spacing:-.02em}
+.cell-col .aval{font-size:24px;font-weight:720;color:var(--ink);line-height:1.05;letter-spacing:-.03em}
+.strip:not(.five) .cell-col .bval{font-size:19px}
+.strip:not(.five) .cell-col .aval{font-size:27px}
+.cell-arr{width:12px;height:12px;color:var(--soft);opacity:.7;align-self:flex-end;margin-bottom:4px;flex:none}
+.cell-f{display:flex;align-items:center;gap:6px;margin-top:auto;font-size:11.5px;color:var(--soft);flex-wrap:wrap}
 .cell-f .hrs{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.cell-f svg{width:11px;height:11px;opacity:.65}
+.cell-f svg{width:10px;height:10px;opacity:.65}
 
 /* Proof ticker */
 .ticker{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;padding:0 2px;font-size:12.5px;color:var(--soft)}
@@ -133,6 +136,9 @@ h2{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.02em;display:
 .ch-leg i{display:inline-block;width:10px;height:10px;border-radius:3px}
 .ch-leg .lg-b{background:var(--slate)}
 .ch-leg .lg-a{background:var(--win)}
+.ch-leg .lg-m{width:0;height:12px;border-left:2px dashed var(--ink);border-radius:0;opacity:.7}
+.mac-ref{position:absolute;top:-3px;bottom:-3px;border-left:1.5px dashed color-mix(in srgb,var(--ink) 72%,transparent);pointer-events:none;z-index:2}
+.mac-ref span{position:absolute;top:-16px;left:4px;font:10.5px/1 var(--mono);color:var(--ink);white-space:nowrap;opacity:.85}
 .ch-sec{font-size:11px;font-weight:680;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding:14px 0 6px;display:flex;align-items:center;gap:7px}
 .ch-sec:first-of-type{padding-top:2px}
 .ch-sec .dot{width:7px;height:7px;border-radius:999px}
@@ -270,10 +276,11 @@ tbody tr.grp:first-child th{padding-top:4px}
 .gate p{margin-top:3px;font-size:11.5px;color:var(--soft);line-height:1.35}
 
 @media (max-width:860px){
-  .strip,.gates{grid-template-columns:1fr 1fr}
+  .strip,.strip.five,.gates{grid-template-columns:1fr 1fr}
   .cell{border-bottom:1px solid var(--rule)}
   .cell:nth-child(2n){border-right:0}
-  .cell:nth-last-child(-n+2){border-bottom:0}
+  .strip:not(.five) .cell:nth-last-child(-n+2){border-bottom:0}
+  .strip.five .cell:last-child{grid-column:1 / -1;border-right:0;border-bottom:0}
   .wrow,.waxis{grid-template-columns:165px minmax(0,1fr) 74px;gap:0 12px}
   .rrow,.raxis{grid-template-columns:155px minmax(0,1fr) 74px;gap:0 12px}
 }
@@ -322,9 +329,9 @@ tbody tr.grp:first-child th{padding-top:4px}
 </header>
 
 <div class="band aur"><div class="band-t"><span class="dot"></span>Aurora Kernel</div></div>
-<div class="strip" role="list">
+<div class="strip five" role="list">
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>Screen-off idle</b></div>
+    <div class="cell-h"><b>Screen-off idle</b><small>macOS 0.87 W*</small></div>
     <div class="cell-v">
       <div class="cell-col"><small>Before</small><span class="bval">1.19</span></div>
       <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
@@ -336,13 +343,25 @@ tbody tr.grp:first-child th{padding-top:4px}
     </div>
   </div>
   <div class="cell" role="listitem">
+    <div class="cell-h"><b>120 Hz greeter</b><small>bl=28, S2R</small></div>
+    <div class="cell-v">
+      <div class="cell-col"><small>Before</small><span class="bval">3.26</span></div>
+      <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
+      <div class="cell-col"><small>After</small><span class="aval">2.78 W</span></div>
+    </div>
+    <div class="cell-f">
+      <span class="pill win">−15%</span>
+      <span class="hrs"><span data-a="17.8" data-f="21.4">17.8</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg><span data-a="20.8 h" data-f="25.0 h">20.8 h</span></span>
+    </div>
+  </div>
+  <div class="cell" role="listitem">
     <div class="cell-h"><b>Desktop idle (v9)</b><small>bl=28, batt</small></div>
     <div class="cell-v">
-      <div class="cell-col"><small>8-arm median (min 2.20)</small><span class="aval">2.21 W</span></div>
+      <div class="cell-col"><small>8-arm med (min 2.20)</small><span class="aval">2.21 W</span></div>
     </div>
     <div class="cell-f">
       <span class="pill win"><span data-a="26.1 h" data-f="31.5 h">26.1 h</span></span>
-      <span class="hrs">greeter 3.26 to 2.78 W (−15%)</span>
+      <span class="hrs">0 GPU IRQ/s</span>
     </div>
   </div>
   <div class="cell" role="listitem">
@@ -424,8 +443,8 @@ tbody tr.grp:first-child th{padding-top:4px}
 </div>
 
 <div class="ticker">
+  <span><b>819 mW</b> screen-off idle (−6% vs macOS 870 mW*, #2838)</span>
   <span><b>2.20 W</b> min desktop idle (<span data-a="26.3 h" data-f="31.6 h">26.3 h</span>)</span>
-  <span><b>819 mW</b> screen-off idle</span>
   <span><b>56,000+</b> AVD resumes, 0 failed</span>
   <span><b>18/18</b> Mesa Interchange</span>
   <span><b>5/5</b> v9 S2R, 0 faults</span>
@@ -452,7 +471,7 @@ tbody tr.grp:first-child th{padding-top:4px}
   <div class="card">
     <div class="ch-head">
       <span id="ch-sub"><b>System draw</b>, lower is better</span>
-      <span class="ch-leg"><span><i class="lg-b"></i>Before</span><span><i class="lg-a"></i>After</span></span>
+      <span class="ch-leg"><span><i class="lg-b"></i>Before</span><span><i class="lg-a"></i>After</span><span><i class="lg-m"></i>macOS screen-off (0.87 W*)</span></span>
     </div>
     <div id="workload-chart"></div>
   </div>
@@ -746,9 +765,11 @@ function renderWorkloads() {
       const pillTxt = isW ? w.dp : gainPct;
       const subTxt = isW ? w.da_w : gainH;
       const tag = g.key === "ups" ? `<em class="${w.owner_cls}">${w.owner.replace("Upstream: ", "")}</em>` : "";
+      const macPos = w.id === "screen-off" ? ((isW ? 0.87 : wh() / 0.87) / maxVal * 100).toFixed(2) : null;
+      const macLine = macPos ? `<div class="mac-ref" style="left:${macPos}%"><span>macOS ${isW ? "0.87 W*" : fmtH(0.87, 1) + "*"}</span></div>` : "";
       html += `<div class="wrow">
         <div class="wrow-n"><b>${w.name}</b><small>${tag}${w.sub}</small></div>
-        <div class="wrow-bars grid-bg">${renderBar("b", bVal, maxVal, bTxt)}${renderBar("a", aVal, maxVal, aTxt)}</div>
+        <div class="wrow-bars grid-bg">${macLine}${renderBar("b", bVal, maxVal, bTxt)}${renderBar("a", aVal, maxVal, aTxt)}</div>
         <div class="wrow-r"><span class="pill win">${pillTxt}</span><small>${subTxt}</small></div>
       </div>`;
     }
