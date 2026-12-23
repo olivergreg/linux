@@ -57,10 +57,10 @@ body{margin:0;color:var(--ink);font:14px/1.5 var(--sans);font-variant-numeric:ta
 ::selection{background:color-mix(in srgb,var(--sky) 28%,transparent)}
 code{font:12px/1 var(--mono);letter-spacing:-.01em;white-space:nowrap;padding:1px 5px;border-radius:4px;background:var(--surf2);color:var(--ink)}
 main{max-width:1040px;margin:0 auto}
-.alone main{padding:36px 24px 72px}
+.alone main{padding:36px 24px 64px}
 h1,h2,h3,h4,p,ol{margin:0}
 ol{list-style:none;padding:0}
-section{margin-top:44px}
+section{margin-top:36px}
 
 /* Pills */
 .pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:650;line-height:20px;padding:0 8px;border-radius:6px;white-space:nowrap}
@@ -72,7 +72,7 @@ section{margin-top:44px}
 .pill.own.ups{color:var(--sky);background:color-mix(in srgb,var(--sky) 15%,transparent)}
 .pill.own.mix{color:var(--vio);background:color-mix(in srgb,var(--vio) 16%,transparent)}
 
-/* Header & top meta bar */
+/* Header */
 .mast{display:none}
 .alone .mast{display:block;margin-bottom:10px}
 h1{font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.028em}
@@ -84,25 +84,25 @@ h1{font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.028em}
 .seg{display:inline-flex;padding:3px;border-radius:9px;border:1px solid var(--rule);background:var(--surf2);gap:2px}
 .seg button{all:unset;cursor:pointer;font-size:12px;font-weight:600;line-height:26px;padding:0 12px;border-radius:6px;color:var(--soft);white-space:nowrap;text-align:center;transition:background-color .15s,color .15s}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true]{color:var(--bar-ink);background:var(--ink);color:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:#edf1f7;color:#0b0f16}}
 .seg button:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
 
-/* Scope band label */
-.band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:22px 0 10px}
-.band-t{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:680;letter-spacing:-.005em}
-.band-t .dot{width:8px;height:8px;border-radius:999px;flex:none}
+/* Band label */
+.band{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 8px}
+.band-t{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:680;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.band-t .dot{width:7px;height:7px;border-radius:999px;flex:none}
 .band.aur .band-t .dot{background:var(--win)}
 .band.mix .band-t .dot{background:var(--vio)}
 .band.ups .band-t .dot{background:var(--sky)}
-.band p{font-size:12px;color:var(--soft)}
 
-/* 4-up compact KPI strip (inspired card) */
+/* 4-up KPI strip */
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
-.cell{padding:18px 18px 16px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.cell{padding:16px 18px 15px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:9px}
 .cell:last-child{border-right:0}
-.cell-h{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.cell-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
 .cell-h b{font-size:13.5px;font-weight:640;line-height:1.25}
+.cell-h small{font-size:11px;color:var(--soft);white-space:nowrap}
 .cell-v{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .cell-col{display:flex;flex-direction:column;gap:2px}
 .cell-col small{font-size:11px;color:var(--soft);line-height:1}
@@ -113,38 +113,38 @@ h1{font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.028em}
 .cell-f .hrs{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cell-f svg{width:11px;height:11px;opacity:.65}
 
-/* Proof ticker directly under KPI strips */
+/* Proof ticker */
 .ticker{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;padding:0 2px;font-size:12.5px;color:var(--soft)}
 .ticker b{color:var(--ink);font-weight:650}
 
 /* Card shell */
-.card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:20px 22px}
-.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:16px}
+.card{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:18px 20px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px;margin-bottom:14px}
 .sh-text{min-width:0;flex:1}
-h2{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.sh p{margin-top:5px;color:var(--soft);font-size:13px;max-width:72ch;text-wrap:pretty}
+h2{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sh p{margin-top:4px;color:var(--soft);font-size:12.5px}
 .sh-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 
-/* Workload chart card (inspiration horizontal paired bars) */
-.ch-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:14px;font-size:12.5px;color:var(--soft)}
+/* Workload chart */
+.ch-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px;font-size:12px;color:var(--soft)}
 .ch-head b{color:var(--ink);font-weight:640}
 .ch-leg{display:inline-flex;align-items:center;gap:14px;font-size:12px}
 .ch-leg span{display:inline-flex;align-items:center;gap:6px}
 .ch-leg i{display:inline-block;width:10px;height:10px;border-radius:3px}
 .ch-leg .lg-b{background:var(--slate)}
 .ch-leg .lg-a{background:var(--win)}
-.ch-sec{font-size:11.5px;font-weight:680;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding:14px 0 8px;display:flex;align-items:center;gap:8px}
-.ch-sec:first-of-type{padding-top:4px}
+.ch-sec{font-size:11px;font-weight:680;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding:14px 0 6px;display:flex;align-items:center;gap:7px}
+.ch-sec:first-of-type{padding-top:2px}
 .ch-sec .dot{width:7px;height:7px;border-radius:999px}
 .ch-sec.aur .dot{background:var(--win)}
 .ch-sec.ups .dot{background:var(--sky)}
 
-.chart-wrap{position:relative}
-.wrow{display:grid;grid-template-columns:220px minmax(0,1fr) 86px;gap:0 16px;align-items:center;padding:10px 0}
+.wrow{display:grid;grid-template-columns:215px minmax(0,1fr) 82px;gap:0 16px;align-items:center;padding:8px 0}
 .wrow-n{min-width:0}
-.wrow-n b{display:block;font-size:13.5px;font-weight:640;line-height:1.3}
-.wrow-n .wrow-own{margin:3px 0 2px}
-.wrow-n small{display:block;font-size:11.5px;color:var(--soft);line-height:1.35}
+.wrow-n b{display:block;font-size:13px;font-weight:640;line-height:1.25}
+.wrow-n small{display:block;font-size:11.5px;color:var(--soft);line-height:1.3;margin-top:2px}
+.wrow-n small em{font-style:normal;color:var(--sky);font-weight:600;margin-right:6px}
+.wrow-n small em.mix{color:var(--vio)}
 .wrow-bars{position:relative;display:flex;flex-direction:column;gap:4px;padding:2px 0}
 .btrack{position:relative;height:22px;display:flex;align-items:center}
 .bfill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font:12px/1 var(--mono);font-weight:650;transition:width .25s ease;min-width:4px;white-space:nowrap}
@@ -155,33 +155,45 @@ h2{font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em;display:
 .bout.a{color:var(--win-ink)}
 .wrow-r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .wrow-r small{font:11.5px/1 var(--mono);color:var(--soft);white-space:nowrap}
-.waxis{display:grid;grid-template-columns:220px minmax(0,1fr) 86px;gap:0 16px;margin-top:4px;padding-top:8px;border-top:1px solid var(--rule)}
+.waxis{display:grid;grid-template-columns:215px minmax(0,1fr) 82px;gap:0 16px;margin-top:4px;padding-top:7px;border-top:1px solid var(--rule)}
 .waxis-ticks{display:flex;justify-content:space-between;font:11px/1 var(--mono);color:var(--soft)}
 .grid-bg{background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px);background-size:25% 100%}
 
-/* Stacked SMC rail chart (Where the remaining watts go) */
-.rleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px;font-size:12px;color:var(--soft)}
+/* Stacked SMC rails */
+.rleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:14px;font-size:11.5px;color:var(--soft)}
 .rleg span{display:inline-flex;align-items:center;gap:6px}
 .rleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.rrow{display:grid;grid-template-columns:200px minmax(0,1fr) 84px;gap:0 16px;align-items:center;padding:10px 0}
-.rrow-n b{display:block;font-size:13.5px;font-weight:640;line-height:1.3}
-.rrow-n small{display:block;font-size:11.5px;color:var(--soft);line-height:1.35;margin-top:2px}
-.rstack{height:28px;display:flex;align-items:stretch;border-radius:5px;overflow:hidden;position:relative}
+.rrow{display:grid;grid-template-columns:190px minmax(0,1fr) 80px;gap:0 16px;align-items:center;padding:8px 0}
+.rrow-n b{display:block;font-size:13px;font-weight:640;line-height:1.25}
+.rrow-n small{display:block;font-size:11.5px;color:var(--soft);line-height:1.3;margin-top:1px}
+.rstack{height:28px;display:flex;align-items:stretch;border-radius:5px;overflow:hidden}
 .rseg{display:flex;align-items:center;justify-content:center;font:11.5px/1 var(--mono);font-weight:700;color:#0b0f16;border-right:1px solid color-mix(in srgb,#000 35%,transparent);transition:width .25s ease;overflow:hidden;white-space:nowrap}
 .rseg:last-child{border-right:0}
 .rrow-r{text-align:right}
 .rrow-r b{display:block;font:13.5px/1.2 var(--mono);font-weight:700}
 .rrow-r small{display:block;font-size:11px;color:var(--soft)}
-.raxis{display:grid;grid-template-columns:200px minmax(0,1fr) 84px;gap:0 16px;margin-top:4px;padding-top:8px;border-top:1px solid var(--rule)}
+.raxis{display:grid;grid-template-columns:190px minmax(0,1fr) 80px;gap:0 16px;margin-top:4px;padding-top:7px;border-top:1px solid var(--rule)}
 
-/* Secondary analytical cards */
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.ab-h,.wf-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
-h3{font-size:15px;font-weight:660;letter-spacing:-.005em}
+/* Collapsible drawers for deep dives */
+details.drawer{margin-top:12px;background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+details.drawer>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:650;user-select:none}
+details.drawer>summary::-webkit-details-marker{display:none}
+details.drawer>summary:hover{background:var(--surf2)}
+details.drawer>summary .sum-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.drawer>summary .sum-r{font-size:12px;font-weight:500;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+details.drawer>summary svg{width:14px;height:14px;transition:transform .18s ease}
+details.drawer[open]>summary{border-bottom:1px solid var(--rule)}
+details.drawer[open]>summary svg{transform:rotate(180deg)}
+.dbody{padding:18px 20px}
+
+/* Secondary elements inside drawers */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ab-h,.wf-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+h3{font-size:14px;font-weight:660}
 .wf-h span{font-size:12px;color:var(--soft)}
 .wf-h span b{color:var(--ink);font-weight:620}
-.cmp{display:grid;gap:9px}
-.cr-l{display:flex;align-items:baseline;gap:10px;font-size:12.5px;line-height:1.3}
+.cmp{display:grid;gap:8px}
+.cr-l{display:flex;align-items:baseline;gap:10px;font-size:12px;line-height:1.3}
 .cr-l span{flex:1;min-width:0;color:var(--soft)}
 .cr-l b{font-weight:620;white-space:nowrap}
 .cr-t{height:7px;margin-top:4px;border-radius:3px;background:var(--faint)}
@@ -191,13 +203,13 @@ h3{font-size:15px;font-weight:660;letter-spacing:-.005em}
 .cr.cost i{background:var(--amb)}
 .cr.win .cr-l span,.cr.win .cr-l b{color:var(--win-ink)}
 .cr.cost .cr-l b{color:var(--amb)}
-h4{margin:18px 0 8px;font-size:12.5px;font-weight:660;color:var(--soft);text-transform:uppercase;letter-spacing:.03em}
-.rank li{padding:6px 0}
-.rk-l,.lv-l{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;line-height:1.35}
+h4{margin:16px 0 6px;font-size:11px;font-weight:680;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.rank li{padding:5px 0}
+.rk-l,.lv-l{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;line-height:1.35}
 .rk-l span,.lv-l span{min-width:0}
-.rk-l em{font-style:normal;font:11.5px var(--mono);color:var(--soft);white-space:nowrap;margin-left:4px}
-.rk-l .pill{font-size:10.5px;line-height:17px;padding:0 7px;margin-left:4px}
-.rk-l b,.lv-l b{font-weight:640;white-space:nowrap;font-size:12.5px}
+.rk-l em{font-style:normal;font:11px var(--mono);color:var(--soft);white-space:nowrap;margin-left:4px}
+.rk-l .pill{font-size:10px;line-height:16px;padding:0 6px;margin-left:4px}
+.rk-l b,.lv-l b{font-weight:640;white-space:nowrap;font-size:12px}
 .rk-l small,.lv-l small{font-weight:400;color:var(--soft);font-size:11px}
 .rk-t{display:flex;height:7px;margin-top:4px;border-radius:3px;background:var(--faint)}
 .rk-t i{height:100%;border-radius:3px;background:var(--c,var(--sky))}
@@ -207,21 +219,21 @@ h4{margin:18px 0 8px;font-size:12.5px;font-weight:660;color:var(--soft);text-tra
 .cost{--c:var(--amb)}.save{--c:var(--win)}
 .cost .rk-l b{color:var(--amb)}.save .rk-l b{color:var(--win-ink)}
 .rank .ovl b{color:var(--soft)}
-.fn{margin-top:12px;font-size:12px;color:var(--soft);line-height:1.5}
-.steps li{padding:9px 0 13px;border-bottom:1px solid var(--faint)}
+.fn{margin-top:10px;font-size:11.5px;color:var(--soft);line-height:1.4}
+.steps li{padding:8px 0 11px;border-bottom:1px solid var(--faint)}
 .steps li:first-child{padding-top:0}
 .steps li:last-child{border-bottom:0;padding-bottom:0}
 .steps .lv-l>span{font-weight:600}
 .steps .lv-l b{color:var(--win-ink)}
-.steps p,.rank p{margin-top:3px;font-size:12px;line-height:1.45;color:var(--soft)}
-.steps .cmp{gap:6px;margin-top:8px}
-.nulls li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-bottom:1px solid var(--faint);font-size:12.5px;line-height:1.35}
+.steps p,.rank p{margin-top:2px;font-size:11.5px;line-height:1.35;color:var(--soft)}
+.steps .cmp{gap:5px;margin-top:7px}
+.nulls li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--faint);font-size:12px;line-height:1.3}
 .nulls li:last-child{border-bottom:0}
-.nulls small{display:block;margin-top:2px;font-size:11.5px;color:var(--soft)}
+.nulls small{display:block;font-size:11px;color:var(--soft)}
 .nulls b{font-weight:640;font-size:12px;white-space:nowrap}
 
 /* Slope SVG */
-.slope{display:block;width:100%;max-width:390px;height:auto;overflow:visible}
+.slope{display:block;width:100%;max-width:380px;height:auto;overflow:visible}
 .slope text{font-family:var(--sans);fill:var(--soft);font-size:12px}
 .slope .note,.slope .note2,.slope .yl{text-anchor:end}
 .slope .xl{text-anchor:middle}
@@ -232,63 +244,55 @@ h4{margin:18px 0 8px;font-size:12.5px;font-weight:660;color:var(--soft);text-tra
 .slope .lvl{stroke:var(--soft);stroke-dasharray:2 3;opacity:.7}
 .slope .br{stroke:var(--ink);stroke-width:1.25;fill:none}
 .slope .gap,.slope .note{fill:var(--ink);font-weight:640;font-size:13px}
-.readout{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--soft)}
-.readout b{display:block;color:var(--ink);font-weight:620;font-size:12.5px;margin-top:1px}
-.static{margin-top:22px}
+.readout{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);font-size:11px;color:var(--soft)}
+.readout b{display:block;color:var(--ink);font-weight:620;font-size:12px;margin-top:1px}
+.static{margin-top:18px}
 
 /* Matrix */
 .scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
-table{width:100%;min-width:620px;border-collapse:collapse;font-size:12.5px;line-height:1.4}
-thead th{font-size:11.5px;font-weight:600;color:var(--soft);text-align:left;padding:0 14px 9px 0;border-bottom:1px solid var(--rule)}
-td{padding:8px 14px 8px 0;vertical-align:baseline;border-bottom:1px solid var(--faint)}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:12px;line-height:1.35}
+thead th{font-size:11px;font-weight:600;color:var(--soft);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--rule)}
+td{padding:7px 12px 7px 0;vertical-align:baseline;border-bottom:1px solid var(--faint)}
 tr>*:last-child{padding-right:0;text-align:right}
-.grp th{text-align:left;font-size:12px;font-weight:680;padding:18px 0 7px;border-bottom:1px solid var(--rule)}
-tbody tr.grp:first-child th{padding-top:10px}
-.ref{font:11.5px var(--mono);color:var(--soft);white-space:nowrap}
-.eff{font:12px var(--mono);white-space:nowrap;font-weight:600}
+.grp th{text-align:left;font-size:11.5px;font-weight:680;padding:14px 0 6px;border-bottom:1px solid var(--rule)}
+tbody tr.grp:first-child th{padding-top:4px}
+.ref{font:11px var(--mono);color:var(--soft);white-space:nowrap}
+.eff{font:11.5px var(--mono);white-space:nowrap;font-weight:600}
 .eff.win{color:var(--win-ink)}
-.note{color:var(--soft);font-size:12px}
-.note .pill{font-size:10.5px;line-height:17px;padding:0 6px;margin-right:4px}
+.note{color:var(--soft);font-size:11.5px}
 
 /* Stability gates */
-.gates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gate{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:15px 16px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 14px;align-items:start}
-.gate>strong{font-size:24px;line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gate{background:var(--surf);border:1px solid var(--rule);border-radius:var(--r);padding:13px 14px}
+.gate>strong{display:block;font-size:22px;line-height:1.05;font-weight:700;letter-spacing:-.03em;margin-bottom:4px}
 .gate>strong.win{color:var(--win-ink)}
-.gate h3{font-size:13.5px;font-weight:650;line-height:1.3}
-.gate p{margin-top:4px;font-size:12px;color:var(--soft);line-height:1.5;text-wrap:pretty}
-.gate p b{color:var(--ink);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.chips span{line-height:20px;padding:0 8px;border-radius:6px;background:var(--surf2);color:var(--soft);font-size:11.5px;white-space:nowrap}
+.gate h3{font-size:12.5px;font-weight:640;line-height:1.25}
+.gate p{margin-top:3px;font-size:11.5px;color:var(--soft);line-height:1.35}
 
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;color:var(--soft)}
-.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
-
-/* Responsive */
 @media (max-width:860px){
-  .strip{grid-template-columns:1fr 1fr}
+  .strip,.gates{grid-template-columns:1fr 1fr}
   .cell{border-bottom:1px solid var(--rule)}
   .cell:nth-child(2n){border-right:0}
   .cell:nth-last-child(-n+2){border-bottom:0}
-  .wrow,.waxis{grid-template-columns:170px minmax(0,1fr) 76px;gap:0 12px}
-  .rrow,.raxis{grid-template-columns:160px minmax(0,1fr) 76px;gap:0 12px}
+  .wrow,.waxis{grid-template-columns:165px minmax(0,1fr) 74px;gap:0 12px}
+  .rrow,.raxis{grid-template-columns:155px minmax(0,1fr) 74px;gap:0 12px}
 }
 @media (max-width:640px){
-  section{margin-top:34px}
+  section{margin-top:28px}
   h1{font-size:26px}
-  .strip{grid-template-columns:1fr}
+  .strip,.gates{grid-template-columns:1fr}
   .cell{border-right:0;border-bottom:1px solid var(--rule)}
   .cell:last-child{border-bottom:0}
-  .card{padding:16px}
-  .wrow,.rrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n r" "b b";gap:8px 12px}
+  .card,.dbody{padding:15px}
+  .wrow,.rrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n r" "b b";gap:7px 12px}
   .wrow-n,.rrow-n{grid-area:n}.wrow-r,.rrow-r{grid-area:r}.wrow-bars,.rstack{grid-area:b}
   .waxis,.raxis{grid-template-columns:minmax(0,1fr);padding-top:6px}
   .waxis>span:first-child,.waxis>span:last-child,.raxis>span:first-child,.raxis>span:last-child{display:none}
-  .pair,.gates{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
   table{min-width:0}
   table,tbody{display:block}
   thead{display:none}
-  tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c e" "n s" "r s";gap:3px 14px;padding:9px 0;border-bottom:1px solid var(--faint)}
+  tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c e" "n s" "r s";gap:3px 12px;padding:8px 0;border-bottom:1px solid var(--faint)}
   tbody tr.grp{display:block;padding:0;border:0}
   .grp th{display:block}
   td{padding:0;border:0}
@@ -305,22 +309,19 @@ tbody tr.grp:first-child th{padding-top:10px}
   <div class="mast"><h1>T6000 Power Efficiency</h1></div>
   <div class="bar-top">
     <div class="meta">
-      <span><b>J314s</b> / Apple M1 Pro</span>
-      <span>Linux 7.4 (v7 / v9)</span>
-      <span>Keyboard backlight off</span>
+      <span><b>J314s</b> / M1 Pro</span>
+      <span>Linux 7.4</span>
+      <span>Kbd LED off</span>
       <span>I<sub>batt</sub> = 0 mA</span>
     </div>
     <div class="seg" id="pack-seg" role="group" aria-label="Battery pack capacity">
-      <button type="button" data-p="a" aria-pressed="true">Aged 57.8 Wh</button>
-      <button type="button" data-p="f" aria-pressed="false">Fresh 69.6 Wh</button>
+      <button type="button" data-p="a" aria-pressed="true">57.8 Wh</button>
+      <button type="button" data-p="f" aria-pressed="false">69.6 Wh</button>
     </div>
   </div>
 </header>
 
-<div class="band aur">
-  <div class="band-t"><span class="dot"></span>Aurora Silicon: Linux kernel</div>
-  <p><code>aurora-silicon/linux</code> kernel and DT changes alone, with no third-party compositor or browser patches</p>
-</div>
+<div class="band aur"><div class="band-t"><span class="dot"></span>Aurora Kernel</div></div>
 <div class="strip" role="list">
   <div class="cell" role="listitem">
     <div class="cell-h"><b>Screen-off idle</b></div>
@@ -335,7 +336,7 @@ tbody tr.grp:first-child th{padding-top:10px}
     </div>
   </div>
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>120 Hz static idle</b></div>
+    <div class="cell-h"><b>120 Hz idle</b></div>
     <div class="cell-v">
       <div class="cell-col"><small>Before</small><span class="bval">3.26</span></div>
       <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
@@ -347,7 +348,7 @@ tbody tr.grp:first-child th{padding-top:10px}
     </div>
   </div>
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>AVD 4K30 gating</b></div>
+    <div class="cell-h"><b>AVD 4K30 gate</b></div>
     <div class="cell-v">
       <div class="cell-col"><small>Before</small><span class="bval">4.11</span></div>
       <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
@@ -359,7 +360,7 @@ tbody tr.grp:first-child th{padding-top:10px}
     </div>
   </div>
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>AVE 1080p30 encode</b></div>
+    <div class="cell-h"><b>AVE 1080p30</b></div>
     <div class="cell-v">
       <div class="cell-col"><small>OpenH264</small><span class="bval">3.84</span></div>
       <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
@@ -372,13 +373,10 @@ tbody tr.grp:first-child th{padding-top:10px}
   </div>
 </div>
 
-<div class="band mix">
-  <div class="band-t"><span class="dot"></span>Combined stack &amp; upstream userspace</div>
-  <p>Third-party compositor patches (KDE KWin, wlroots) and browser flags stacked on top of the Aurora kernel</p>
-</div>
+<div class="band mix"><div class="band-t"><span class="dot"></span>Upstream Userspace &amp; Combined</div></div>
 <div class="strip" role="list">
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>Firefox 4K30 HEVC</b><span class="pill own mix">KWin + Kernel</span></div>
+    <div class="cell-h"><b>Firefox 4K30</b><small>KWin + Kernel</small></div>
     <div class="cell-v">
       <div class="cell-col"><small>Before</small><span class="bval">6.91</span></div>
       <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
@@ -390,7 +388,7 @@ tbody tr.grp:first-child th{padding-top:10px}
     </div>
   </div>
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>Firefox in-page</b><span class="pill own mix">KWin + Kernel</span></div>
+    <div class="cell-h"><b>Firefox in-page</b><small>KWin + Kernel</small></div>
     <div class="cell-v">
       <div class="cell-col"><small>Before</small><span class="bval">8.32</span></div>
       <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
@@ -402,7 +400,7 @@ tbody tr.grp:first-child th{padding-top:10px}
     </div>
   </div>
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>mpv NV12 scanout</b><span class="pill own ups">KWin</span></div>
+    <div class="cell-h"><b>mpv NV12</b><small>KWin</small></div>
     <div class="cell-v">
       <div class="cell-col"><small>Stock</small><span class="bval">6.24</span></div>
       <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
@@ -414,7 +412,7 @@ tbody tr.grp:first-child th{padding-top:10px}
     </div>
   </div>
   <div class="cell" role="listitem">
-    <div class="cell-h"><b>Helium 60 Hz scroll</b><span class="pill own ups">Helium</span></div>
+    <div class="cell-h"><b>Helium scroll</b><small>Helium</small></div>
     <div class="cell-v">
       <div class="cell-col"><small>120 Hz</small><span class="bval">6.61</span></div>
       <svg class="cell-arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></svg>
@@ -428,27 +426,27 @@ tbody tr.grp:first-child th{padding-top:10px}
 </div>
 
 <div class="ticker">
-  <span><b>819 mW</b> lowest screen-off idle (852 mW BT on)</span>
+  <span><b>819 mW</b> screen-off idle</span>
   <span><b>56,000+</b> AVD resumes, 0 failed</span>
-  <span><b>18/18</b> Mesa Interchange, 0 GPU faults</span>
-  <span><b>5/5</b> deep sleep cycles on v9, 0 faults</span>
+  <span><b>18/18</b> Mesa Interchange</span>
+  <span><b>5/5</b> v9 S2R, 0 faults</span>
 </div>
 
 <section aria-labelledby="s-work">
   <div class="sh">
     <div class="sh-text">
       <h2 id="s-work">Before and after, by workload</h2>
-      <p>Medians on AC at I<sub>batt</sub> = 0 mA on 5 GHz Wi-Fi, keyboard backlight off. Filter by owner or switch to hours on the selected <code id="pack-badge">57.8 Wh</code> pack.</p>
+      <p>AC medians, <code id="pack-badge">57.8 Wh</code> pack.</p>
     </div>
     <div class="sh-ctrl">
-      <div class="seg" id="scope-seg" role="group" aria-label="Filter workloads by ownership">
+      <div class="seg" id="scope-seg" role="group" aria-label="Filter workloads">
         <button type="button" data-s="all" aria-pressed="true">All</button>
-        <button type="button" data-s="aur" aria-pressed="false">Aurora Kernel</button>
-        <button type="button" data-s="ups" aria-pressed="false">Upstream Userspace</button>
+        <button type="button" data-s="aur" aria-pressed="false">Kernel</button>
+        <button type="button" data-s="ups" aria-pressed="false">Userspace</button>
       </div>
-      <div class="seg" id="unit-seg" role="group" aria-label="Display units">
-        <button type="button" data-u="w" aria-pressed="true">Watts (W)</button>
-        <button type="button" data-u="h" aria-pressed="false">Battery Hours</button>
+      <div class="seg" id="unit-seg" role="group" aria-label="Units">
+        <button type="button" data-u="w" aria-pressed="true">Watts</button>
+        <button type="button" data-u="h" aria-pressed="false">Hours</button>
       </div>
     </div>
   </div>
@@ -465,10 +463,10 @@ tbody tr.grp:first-child th{padding-top:10px}
   <div class="sh">
     <div class="sh-text">
       <h2 id="s-rails">Where the remaining watts go</h2>
-      <p>Measured SMC power rails split into non-overlapping slices. <code>PPSC</code> and <code>PPMC</code> sit inside the <code>3.8 V rail</code>, so 3.8 V rail rest shows only its remainder; <code>PPBR</code> (backlight) and <code>Off-R38 &amp; VR</code> sit outside it.</p>
+      <p><code>PPSC + PPMC</code> inside <code>3.8 V rail</code>; <code>PPBR</code> and <code>Off-R38</code> outside.</p>
     </div>
     <div class="sh-ctrl">
-      <div class="seg" id="rail-seg" role="group" aria-label="Rail display mode">
+      <div class="seg" id="rail-seg" role="group" aria-label="Rail mode">
         <button type="button" data-r="abs" aria-pressed="true">Absolute (W)</button>
         <button type="button" data-r="delta" aria-pressed="false">+Δ vs Idle</button>
       </div>
@@ -476,88 +474,92 @@ tbody tr.grp:first-child th{padding-top:10px}
   </div>
   <div class="card">
     <div class="rleg">
-      <span><i style="background:#38bdf8"></i>PMU PPSC (SoC / E-cores)</span>
-      <span><i style="background:#fb923c"></i>PMU PPMC (memory / fabric)</span>
-      <span><i style="background:#a78bfa"></i>3.8 V rail rest (display / logic)</span>
-      <span><i style="background:#f59e0b"></i>PMU PPBR (Mini-LED backlight)</span>
-      <span><i style="background:#f472b6"></i>Off-R38 &amp; VR (P-cores / AVD / sys)</span>
+      <span><i style="background:#38bdf8"></i>PPSC</span>
+      <span><i style="background:#fb923c"></i>PPMC</span>
+      <span><i style="background:#a78bfa"></i>3.8 V rest</span>
+      <span><i style="background:#f59e0b"></i>PPBR (backlight)</span>
+      <span><i style="background:#f472b6"></i>Off-R38 &amp; VR</span>
     </div>
     <div id="rail-chart"></div>
   </div>
 </section>
 
-<section aria-labelledby="s-ff">
+<section aria-labelledby="s-gate">
   <div class="sh">
-    <div class="sh-text">
-      <h2 id="s-ff">Firefox video, step by step <span class="pill own mix">KWin + Firefox + Aurora Kernel</span></h2>
-      <p>Each step is an isolated A/B with its own baseline: the first two steps are upstream KWin and Firefox preferences; only the final step is Aurora's <code>apple-avd</code> kernel driver.</p>
-    </div>
+    <div class="sh-text"><h2 id="s-gate">Stability &amp; gates</h2></div>
   </div>
-  <div class="pair">
-    <div class="card"><div class="ab"><div class="ab-h"><h3>In-page 1080p60 H.264</h3><span class="pill win">8.32 to 4.39 W</span></div><ol class="steps">
-<li><div class="lv-l"><span>NV12 underlay <span class="pill own ups">KWin + Firefox</span></span><b>−2,018.2<small> mW</small></b></div><p>Firefox compositor prefs on patched KWin; GPU interrupts 1,906 to 0.1/s</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>8,318.0 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>6,299.8 mW</b></div><div class="cr-t"><i style="width:75.74%"></i></div></div></div></li>
-<li><div class="lv-l"><span>Empty-frame skip <span class="pill own ups">Upstream: KWin</span></span><b>−1,220.1<small> mW</small></b></div><p><code>KWIN_SKIP_EMPTY_FRAMES=1</code></p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,317.9 mW</b></div><div class="cr-t"><i style="width:75.95%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>5,097.8 mW</b></div><div class="cr-t"><i style="width:61.29%"></i></div></div></div></li>
-<li><div class="lv-l"><span>AVD off between frames <span class="pill own aur">Aurora Kernel</span></span><b>−455.0<small> mW</small></b></div><p><code>apple-avd</code> idle delay 100 to 2 ms</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>4,842.1 mW</b></div><div class="cr-t"><i style="width:58.21%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,387.1 mW</b></div><div class="cr-t"><i style="width:52.74%"></i></div></div></div></li>
-</ol><p class="fn">Two stock runs differ by 565 mW (±294 mW on step 1); two 2 ms runs differ by 217 mW.</p></div></div>
-    <div class="card"><div class="ab"><div class="ab-h"><h3>Fullscreen 4K30 HEVC</h3><span class="pill win">6.91 to 3.97 W</span></div><ol class="steps">
-<li><div class="lv-l"><span>Empty-frame skip <span class="pill own ups">Upstream: KWin</span></span><b>−2,322.2<small> mW</small></b></div><p><code>KWIN_SKIP_EMPTY_FRAMES=1</code>, NV12 plane in both arms</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,910.0 mW</b></div><div class="cr-t"><i style="width:83.07%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,587.8 mW</b></div><div class="cr-t"><i style="width:55.16%"></i></div></div></div></li>
-<li><div class="lv-l"><span>AVD off between frames <span class="pill own aur">Aurora Kernel</span></span><b>−513.7<small> mW</small></b></div><p><code>apple-avd</code> idle delay 100 to 2 ms</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>4,488.1 mW</b></div><div class="cr-t"><i style="width:53.96%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>3,974.4 mW</b></div><div class="cr-t"><i style="width:47.78%"></i></div></div></div></li>
-</ol><p class="fn">NV12 plane is already in the 6.91 W baseline (−1,436.7 mW separately at 1080p60). On v9 final KWin cuts display interrupts 459.6 to 120.0/s (−73.9%); paired runs read 4,965.0 and 4,016.5 mW.</p></div></div>
+  <div class="gates">
+    <div class="gate"><strong class="win">60/60</strong><h3>Regression suite</h3><p>v5, 0 faults, 0% late 120 Hz</p></div>
+    <div class="gate"><strong class="win">18/18</strong><h3>Mesa Interchange</h3><p>0 GPU faults; retest <code>aurora-wip</code></p></div>
+    <div class="gate"><strong class="win">0</strong><h3>Failed AVD / 50k</h3><p>1.02 ms med, bit-exact</p></div>
+    <div class="gate"><strong class="win">5/5</strong><h3>v9 S2R cycles</h3><p>0 faults, AVD + AVE ok</p></div>
+    <div class="gate"><strong class="win">50/50</strong><h3>Wi-Fi PM2</h3><p>0% loss, p99 5.7 ms</p></div>
+    <div class="gate"><strong>851</strong><h3>v9 screen-off, mW</h3><p>4 Hz poll (v7: 819 mW)</p></div>
+    <div class="gate"><strong class="win">0</strong><h3>Critical blockers</h3><p>Check #02 on M1 Max/Ultra</p></div>
+    <div class="gate"><strong>870</strong><h3>macOS idle, mW</h3><p>Indicative (#2838)</p></div>
   </div>
 </section>
 
-<section aria-labelledby="s-attr">
-  <div class="sh">
-    <div class="sh-text">
-      <h2 id="s-attr">Idle power attribution <span class="pill own aur">Aurora Kernel</span></h2>
-      <p>Stock 7.3.0-80 against Linux v7, with the isolated kernel A/B savings that account for the drop. Bars share one scale.</p>
-      <div class="legend"><span class="fab">Memory and fabric</span><span class="dsp">Display</span><span class="plt">Platform</span><span class="ovl">Overlap</span></div>
-    </div>
-  </div>
-  <div class="pair">
-    <div class="card"><div class="ab"><div class="ab-h"><h3>Screen-off, post-S2R</h3><span class="pill win">−371.0 mW saved</span></div>
+<section aria-labelledby="s-deep">
+  <div class="sh"><div class="sh-text"><h2 id="s-deep">Breakdowns &amp; component matrix</h2></div></div>
+
+  <details class="drawer" open>
+    <summary><span class="sum-l">Firefox steps &amp; kernel idle attribution</span><span class="sum-r">Toggle<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="dbody">
+      <div class="pair"><div class="ab"><div class="ab-h"><h3>In-page 1080p60 H.264</h3><span class="pill win">8.32 to 4.39 W</span></div><ol class="steps">
+<li><div class="lv-l"><span>NV12 underlay <span class="pill own ups">KWin + Firefox</span></span><b>−2,018<small> mW</small></b></div><p>1,906 to 0.1 GPU IRQ/s</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>8,318 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>6,300 mW</b></div><div class="cr-t"><i style="width:75.74%"></i></div></div></div></li>
+<li><div class="lv-l"><span>Empty-frame skip <span class="pill own ups">KWin</span></span><b>−1,220<small> mW</small></b></div><p><code>KWIN_SKIP_EMPTY_FRAMES=1</code></p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,318 mW</b></div><div class="cr-t"><i style="width:75.95%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>5,098 mW</b></div><div class="cr-t"><i style="width:61.29%"></i></div></div></div></li>
+<li><div class="lv-l"><span>AVD inter-frame gate <span class="pill own aur">Kernel</span></span><b>−455<small> mW</small></b></div><p>100 to 2 ms delay</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>4,842 mW</b></div><div class="cr-t"><i style="width:58.21%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,387 mW</b></div><div class="cr-t"><i style="width:52.74%"></i></div></div></div></li>
+</ol>
+<p class="fn">Separate A/B sessions.</p>
+</div><div class="ab"><div class="ab-h"><h3>Fullscreen 4K30 HEVC</h3><span class="pill win">6.91 to 3.97 W</span></div><ol class="steps">
+<li><div class="lv-l"><span>Empty-frame skip <span class="pill own ups">KWin</span></span><b>−2,322<small> mW</small></b></div><p>460 to 120 DCP IRQ/s on v9</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,910 mW</b></div><div class="cr-t"><i style="width:83.07%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,588 mW</b></div><div class="cr-t"><i style="width:55.16%"></i></div></div></div></li>
+<li><div class="lv-l"><span>AVD inter-frame gate <span class="pill own aur">Kernel</span></span><b>−514<small> mW</small></b></div><p>100 to 2 ms delay</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>4,488 mW</b></div><div class="cr-t"><i style="width:53.96%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>3,974 mW</b></div><div class="cr-t"><i style="width:47.78%"></i></div></div></div></li>
+</ol>
+<p class="fn">NV12 plane already in baseline.</p>
+</div></div>
+      <div class="pair" style="margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)"><div class="ab"><div class="ab-h"><h3>Screen-off, post-S2R</h3><span class="pill win">−371.0 mW</span></div>
 <div class="cmp">
-<div class="cr base"><div class="cr-l"><span>Stock, W1 control</span><b>1,190.1 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div>
-<div class="cr win"><div class="cr-l"><span>v7, BT off</span><b>819.1 mW</b></div><div class="cr-t"><i style="width:68.83%"></i></div></div>
+<div class="cr base"><div class="cr-l"><span>Stock</span><b>1,190 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div>
+<div class="cr win"><div class="cr-l"><span>v7, BT off</span><b>819 mW</b></div><div class="cr-t"><i style="width:68.83%"></i></div></div>
 </div>
-<h4>Isolated A/B components</h4><ol class="rank">
+<ol class="rank" style="margin-top:14px">
 <li class="fab"><div class="rk-l"><span>AXI2AF 4-way bridge <em>#17</em></span><b>−117.5<small> mW</small></b></div><div class="rk-t"><i style="width:47.00%"></i></div></li>
 <li class="dsp"><div class="rk-l"><span>External display pipes <em>#12</em> <span class="pill opt">Opt-in</span></span><b>−89.4<small> mW</small></b></div><div class="rk-t"><i style="width:35.76%"></i></div></li>
-<li class="plt"><div class="rk-l"><span>ANE0 cluster gate <em>#08</em></span><b>−49.4 to −75.6<small> mW</small></b></div><div class="rk-t"><i style="width:19.76%"></i><i class="rg" style="width:10.48%"></i></div></li>
+<li class="plt"><div class="rk-l"><span>ANE0 cluster gate <em>#08</em></span><b>−49 to −76<small> mW</small></b></div><div class="rk-t"><i style="width:19.76%"></i><i class="rg" style="width:10.48%"></i></div></li>
 <li class="plt"><div class="rk-l"><span>Bluetooth idle off</span><b>−33.0<small> mW</small></b></div><div class="rk-t"><i style="width:13.20%"></i></div></li>
 <li class="fab"><div class="rk-l"><span>16-ch MCC/DCS gating <em>#02</em></span><b>−31.3<small> mW</small></b></div><div class="rk-t"><i style="width:12.52%"></i></div></li>
 <li class="plt"><div class="rk-l"><span>Unused NCO <em>#15</em></span><b>−20.8<small> mW</small></b></div><div class="rk-t"><i style="width:8.32%"></i></div></li>
-<li class="dsp"><div class="rk-l"><span>disp0 DPMS power-off <em>#21</em> <span class="pill opt">Opt-in</span></span><b>−18.7<small> mW</small></b></div><div class="rk-t"><i style="width:7.48%"></i></div></li>
+<li class="dsp"><div class="rk-l"><span>disp0 DPMS off <em>#21</em> <span class="pill opt">Opt-in</span></span><b>−18.7<small> mW</small></b></div><div class="rk-t"><i style="width:7.48%"></i></div></li>
 <li class="plt"><div class="rk-l"><span>Wave C DT <em>#07 #11 #24</em></span><b>−16.1<small> mW</small></b></div><div class="rk-t"><i style="width:6.44%"></i></div></li>
-<li class="ovl"><div class="rk-l"><span>Residual and overlap</span><b>+5.2<small> mW</small></b></div><div class="rk-t"><i style="width:2.08%"></i></div></li>
-</ol><p class="fn">v7 reads 852.1 mW with Bluetooth on. Repeats of the Bluetooth saving give −20.5 to −26.1 mW.</p></div></div>
-    <div class="card"><div class="ab"><div class="ab-h"><h3>120 Hz idle, post-S2R</h3><span class="pill win">−472.2 mW saved</span></div>
+<li class="ovl"><div class="rk-l"><span>Overlap</span><b>+5.2<small> mW</small></b></div><div class="rk-t"><i style="width:2.08%"></i></div></li>
+</ol>
+<p class="fn">852 mW with BT on.</p>
+</div><div class="ab"><div class="ab-h"><h3>120 Hz idle, post-S2R</h3><span class="pill win">−472.2 mW</span></div>
 <div class="cmp">
-<div class="cr base"><div class="cr-l"><span>Stock 7.3.0-80</span><b>3,255.4 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div>
-<div class="cr win"><div class="cr-l"><span>v7 settled, <code>bl=28</code></span><b>2,783.2 mW</b></div><div class="cr-t"><i style="width:85.49%"></i></div></div>
+<div class="cr base"><div class="cr-l"><span>Stock</span><b>3,255 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div>
+<div class="cr win"><div class="cr-l"><span>v7, bl=28</span><b>2,783 mW</b></div><div class="cr-t"><i style="width:85.49%"></i></div></div>
 </div>
-<h4>Isolated A/B components</h4><ol class="rank">
+<ol class="rank" style="margin-top:14px">
 <li class="plt"><div class="rk-l"><span>Fresh-boot idle stack <em>final-v3</em></span><b>−241.7<small> mW</small></b></div><div class="rk-t"><i style="width:96.68%"></i></div></li>
 <li class="fab"><div class="rk-l"><span>SLC + fabric parity <em>#01</em></span><b>≈ −141<small> mW</small></b></div><div class="rk-t"><i style="width:56.40%"></i></div></li>
 <li class="dsp"><div class="rk-l"><span>Wave C + #12 <em>v4 to v7</em></span><b>−56.7<small> mW</small></b></div><div class="rk-t"><i style="width:22.68%"></i></div></li>
 <li class="plt"><div class="rk-l"><span>APSC snooze restore <em>#27</em></span><b>−32.3<small> mW</small></b></div><div class="rk-t"><i style="width:12.92%"></i></div></li>
 <li class="plt"><div class="rk-l"><span>PCIe L1.2 across S2R <em>#03</em></span><b>−14.5<small> mW</small></b></div><div class="rk-t"><i style="width:5.80%"></i></div></li>
 <li class="ovl"><div class="rk-l"><span>Overlap</span><b>+14.0<small> mW</small></b></div><div class="rk-t"><i style="width:5.60%"></i></div></li>
-</ol><p class="fn">First post-wake reading: 3,223.5 mW, with the 3.8 V rail flat at 1,901.9 mW (likely keyboard backlight).</p></div></div>
-  </div>
-</section>
-
-<section aria-labelledby="s-disp-enc">
-  <div class="sh">
-    <div class="sh-text">
-      <h2 id="s-disp-enc">ProMotion scan slope &amp; hardware video encoder</h2>
-      <p>Panel refresh cost on Sway (<code>fixed120</code>, <code>bl=63</code>, 3024×1964) alongside Aurora's v9 <code>apple-ave</code> dynamic performance vote.</p>
+</ol>
+<p class="fn">First post-wake reading: 3,224 mW (R38 flat).</p>
+</div></div>
     </div>
-  </div>
-  <div class="pair">
-    <div class="card">
-      <div class="wf-h"><h3>System power by refresh rate</h3><span><b>1,184 mW</b> between 60 and 120 Hz</span></div>
-      <svg class="slope" viewBox="0 0 360 236" role="img" aria-label="System power against panel refresh rate: 0 Hz 2,483, 2 Hz 2,541, 24 Hz 2,621, 60 Hz 3,397, 120 Hz 4,582 mW; slope 20.35 mW per Hz">
+  </details>
+
+  <details class="drawer">
+    <summary><span class="sum-l">Refresh slope, AVE encoder, Helium &amp; daemons</span><span class="sum-r">Expand<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="dbody">
+      <div class="pair">
+        <div>
+          <div class="wf-h"><h3>Power by refresh rate</h3><span><b>1,184 mW</b> (60 to 120 Hz)</span></div>
+          <svg class="slope" viewBox="0 0 360 236" role="img" aria-label="Power vs refresh rate: 20.35 mW/Hz">
 <line class="gl" x1="52" x2="292" y1="188.8" y2="188.8"/><text class="yl" x="44" y="192.8">2,500</text>
 <line class="gl" x1="52" x2="292" y1="153.0" y2="153.0"/><text class="yl" x="44" y="157.0">3,000</text>
 <line class="gl" x1="52" x2="292" y1="117.2" y2="117.2"/><text class="yl" x="44" y="121.2">3,500</text>
@@ -579,178 +581,128 @@ tbody tr.grp:first-child th{padding-top:10px}
 <circle class="pt" cx="100.0" cy="180.2" r="4"/>
 <circle class="pt" cx="172.0" cy="124.5" r="4"/>
 <circle class="pt" cx="292.0" cy="39.6" r="4"/>
-<text class="note" x="290" y="160.2">20.35 mW/Hz</text><text class="note2" x="290" y="177.2">R² 0.9994, fit 24 to 120 Hz</text>
+<text class="note" x="290" y="160.2">20.35 mW/Hz</text><text class="note2" x="290" y="177.2">R² 0.9994</text>
 </svg>
-      <div class="readout"><span>0 Hz<b>2,483</b></span><span>2 Hz<b>2,541</b></span><span>24 Hz<b>2,621</b></span><span>60 Hz<b>3,397</b></span><span>120 Hz<b>4,582</b></span></div>
-      <div class="wf-h static"><h3>Static screen by mode</h3><span>fixed 60 Hz costs <b>+700.6 ± 9.7 mW</b></span></div>
-      <div class="cmp">
-        <div class="cr win"><div class="cr-l"><span>120 Hz ProMotion (drops to 24 Hz idle)</span><b>2.42 W</b></div><div class="cr-t"><i style="width:77.52%"></i></div></div>
-        <div class="cr cost"><div class="cr-l"><span>Fixed 60 Hz (cannot drop below 60 Hz)</span><b>3.12 W</b></div><div class="cr-t"><i style="width:100%"></i></div></div>
+          <div class="readout"><span>0 Hz<b>2,483</b></span><span>2 Hz<b>2,541</b></span><span>24 Hz<b>2,621</b></span><span>60 Hz<b>3,397</b></span><span>120 Hz<b>4,582</b></span></div>
+          <div class="wf-h static"><h3>Static screen mode</h3><span>Fixed 60 Hz: <b>+701 ± 10 mW</b></span></div>
+          <div class="cmp">
+            <div class="cr win"><div class="cr-l"><span>120 Hz ProMotion (24 Hz idle)</span><b>2.42 W</b></div><div class="cr-t"><i style="width:77.52%"></i></div></div>
+            <div class="cr cost"><div class="cr-l"><span>Fixed 60 Hz</span><b>3.12 W</b></div><div class="cr-t"><i style="width:100%"></i></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="wf-h"><h3><code>apple-ave</code> H.264 <span class="pill own aur">Kernel</span></h3><span>v9 dynamic vote</span></div>
+          <ol class="steps"><li><div class="lv-l"><span>720p30, 1.5 Mbit/s</span><b>−608<small> mW vs v8</small></b></div><p>Level with OpenH264; 0.69 to 0.16 cores</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>OpenH264</span><b>3,514 mW</b></div><div class="cr-t"><i style="width:85.66%"></i></div></div><div class="cr cost"><div class="cr-l"><span><code>apple-ave</code> v8</span><b>4,102 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span><code>apple-ave</code> v9</span><b>3,493 mW</b></div><div class="cr-t"><i style="width:85.17%"></i></div></div></div></li>
+<li><div class="lv-l"><span>1080p30, 3 Mbit/s</span><b>−203<small> mW vs SW</small></b></div><p>0.79 to 0.27 cores</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>OpenH264</span><b>3,842 mW</b></div><div class="cr-t"><i style="width:93.68%"></i></div></div><div class="cr win"><div class="cr-l"><span><code>apple-ave</code> v9</span><b>3,639 mW</b></div><div class="cr-t"><i style="width:88.72%"></i></div></div></div></li></ol>
+          <h4>v9 vote by load</h4>
+          <ol class="nulls"><li><span>720p30<small>30.1 fps, 3.50 W</small></span><span class="pill ok">Off</span></li>
+<li><span>1080p30<small>30.2 fps, 3.62 W</small></span><span class="pill ok">Off</span></li>
+<li><span>1080p60<small>60.2 fps, 4.58 W</small></span><span class="pill opt">On</span></li>
+<li><span>4K30<small>30.0 fps, 5.14 W</small></span><span class="pill opt">On</span></li></ol>
+        </div>
       </div>
-      <p class="fn">The 700.6 mW gap across 36 Hz equals 19.5 mW/Hz, matching the 20.35 mW/Hz commit slope. Battery current was not logged in this run.</p>
+      <div class="pair" style="margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)">
+        <div>
+          <div class="ab"><div class="ab-h"><h3>Pages</h3><span class="pill win">Chromium flags</span></div><ol class="steps">
+<li><div class="lv-l"><span>Page animation, 60 Hz</span><b>−1,406<small> mW</small></b></div><p><code>ThrottleMainFrameTo60Hz</code></p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>5,664 mW</b></div><div class="cr-t"><i style="width:85.69%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,258 mW</b></div><div class="cr-t"><i style="width:64.41%"></i></div></div></div></li>
+<li><div class="lv-l"><span>Scrolling, 60 Hz</span><b>−1,408<small> mW</small></b></div><p>Energy Saver 60 Hz</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,610 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>5,202 mW</b></div><div class="cr-t"><i style="width:78.69%"></i></div></div></div></li>
+<li><div class="lv-l"><span>Cross-origin iframe timers</span><b>−287<small> mW</small></b></div><p><code>ThrottleUnimportantFrameTimers</code></p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>3,476 mW</b></div><div class="cr-t"><i style="width:52.59%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>3,189 mW</b></div><div class="cr-t"><i style="width:48.24%"></i></div></div></div></li>
+</ol>
+</div>
+          <div style="margin-top:18px"><div class="ab"><div class="ab-h"><h3>1080p60 video</h3><span class="pill win">Stock AVD</span></div><ol class="steps">
+<li><div class="lv-l"><span>H.264, CPU vs AVD</span><b>−391<small> mW</small></b></div><p>60 AVD IRQ/s by default</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Forced CPU</span><b>6,304 mW</b></div><div class="cr-t"><i style="width:95.37%"></i></div></div><div class="cr win"><div class="cr-l"><span>Stock AVD</span><b>5,913 mW</b></div><div class="cr-t"><i style="width:89.45%"></i></div></div></div></li>
+<li><div class="lv-l"><span>AV1 vs H.264</span><b>−631<small> mW</small></b></div><p>AV1 runs on CPU</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>AV1 (CPU)</span><b>6,365 mW</b></div><div class="cr-t"><i style="width:96.30%"></i></div></div><div class="cr win"><div class="cr-l"><span>H.264 (AVD)</span><b>5,734 mW</b></div><div class="cr-t"><i style="width:86.75%"></i></div></div></div></li>
+</ol>
+</div></div>
+          <h4>Unresolved</h4>
+          <ol class="nulls"><li><span>VP9 vs H.264 (AVD)</span><b>+33 mW</b></li>
+<li><span>Fullscreen timer limit</span><b>−124 mW</b></li></ol>
+        </div>
+        <div>
+          <div class="wf-h"><h3>Costs</h3><span>added</span></div>
+          <ol class="rank"><li class="cost"><div class="rk-l"><span>Keyboard backlight, 100% <span class="pill own ups">LED</span></span><b>+1,500<small> mW</small></b></div><div class="rk-t"><i style="width:99.99%"></i></div><p>Off 3.8 V rail</p></li>
+<li class="cost"><div class="rk-l"><span>Keyboard backlight, 50% <span class="pill own ups">LED</span></span><b>+744<small> mW</small></b></div><div class="rk-t"><i style="width:49.59%"></i></div><p>Likely post-wake spike</p></li>
+<li class="cost"><div class="rk-l"><span>Wi-Fi PS lost by <code>tuned</code> <span class="pill own ups">tuned</span></span><b>+222<small> mW</small></b></div><div class="rk-t"><i style="width:14.80%"></i></div><p>±0.3 mW, persists till reboot</p></li></ol>
+          <h4>Savings</h4>
+          <ol class="rank"><li class="save"><div class="rk-l"><span><code>foot</code> vs <code>kitty</code> (R38) <span class="pill own ups">Userspace</span></span><b>−291<small> mW</small></b></div><div class="rk-t"><i style="width:19.38%"></i></div><p>Total −869 mW; GPU IRQ 242 to 124/s</p></li>
+<li class="save"><div class="rk-l"><span>BlueZ config, BT on <span class="pill own ups">BlueZ</span></span><b>−20<small> mW</small></b></div><div class="rk-t"><i style="width:1.33%"></i></div><p>±1.2 mW</p></li></ol>
+          <h4>No saving</h4>
+          <ol class="nulls"><li><span>GPU Fender 40 to 2 ms</span><b>+0.3 / +3.3 mW</b></li>
+<li><span><code>teo</code> vs <code>menu</code> cpuidle</span><b>−2.5 mW</b></li>
+<li><span><code>lazy</code> vs <code>full</code> preempt</span><b>+15.2 mW</b></li>
+<li><span>Static adaptive sync</span><b>+2.7 mW</b></li>
+<li><span>Wi-Fi <code>sta_pm_sc_offload</code></span><b>Already 99% active</b></li></ol>
+        </div>
+      </div>
     </div>
-    <div class="card">
-      <div class="wf-h"><h3><code>apple-ave</code> H.264 encoder <span class="pill own aur">Aurora Kernel</span></h3><span>v8 held a 583.5 mW vote always</span></div>
-      <ol class="steps"><li><div class="lv-l"><span>720p30, 1.5 Mbit/s</span><b>−608<small> mW vs v8</small></b></div><p>Level with software (−20.3 mW, inside 27 mW spread); 0.69 to 0.16 busy cores</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>OpenH264</span><b>3,513.5 mW</b></div><div class="cr-t"><i style="width:85.66%"></i></div></div><div class="cr cost"><div class="cr-l"><span><code>apple-ave</code>, v8</span><b>4,101.5 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span><code>apple-ave</code>, v9</span><b>3,493.2 mW</b></div><div class="cr-t"><i style="width:85.17%"></i></div></div></div></li>
-<li><div class="lv-l"><span>1080p30, 3 Mbit/s</span><b>−203.4<small> mW vs software</small></b></div><p>3.8 V rail −164.3 mW; 0.79 to 0.27 busy cores</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>OpenH264</span><b>3,842.1 mW</b></div><div class="cr-t"><i style="width:93.68%"></i></div></div><div class="cr win"><div class="cr-l"><span><code>apple-ave</code>, v9</span><b>3,638.7 mW</b></div><div class="cr-t"><i style="width:88.72%"></i></div></div></div></li></ol>
-      <h4>v9 performance vote by load</h4>
-      <ol class="nulls"><li><span>720p30<small>30.08 fps, 3,498.2 mW</small></span><span class="pill ok">Off</span></li>
-<li><span>1080p30<small>30.17 fps, 3,624.9 mW</small></span><span class="pill ok">Off</span></li>
-<li><span>1080p60<small>60.18 fps, 4,577.6 mW</small></span><span class="pill opt">On</span></li>
-<li><span>4K30<small>29.98 fps, 5,141.5 mW</small></span><span class="pill opt">On</span></li></ol>
-      <p class="fn"><code>pmp-venc-sys</code> returns to <code>off-0</code> 3 s after every encode. Picture quality was not compared.</p>
-    </div>
-  </div>
-</section>
+  </details>
 
-<section aria-labelledby="s-hel-desk">
-  <div class="sh">
-    <div class="sh-text">
-      <h2 id="s-hel-desk">Helium browser, desktop &amp; radio <span class="pill own ups">Upstream userspace</span></h2>
-      <p>Mirrored A/B runs on Linux v9 for Chromium 159 flags, system daemons, keyboard LEDs, and kernel/firmware leads that showed no saving.</p>
-    </div>
-  </div>
-  <div class="pair">
-    <div class="card">
-      <div class="ab"><div class="ab-h"><h3>Pages</h3><span class="pill win">Chromium flags (userspace)</span></div><ol class="steps">
-<li><div class="lv-l"><span>Page animation at 60 Hz</span><b>−1,406<small> mW</small></b></div><p><code>ThrottleMainFrameTo60Hz</code>; 118.6 to 59.4 swaps/s</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>5,664.2 mW</b></div><div class="cr-t"><i style="width:85.69%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>4,257.8 mW</b></div><div class="cr-t"><i style="width:64.41%"></i></div></div></div></li>
-<li><div class="lv-l"><span>Scrolling at 60 Hz</span><b>−1,408<small> mW</small></b></div><p>Energy Saver with <code>--energy-saver-fps-limit=60</code>; 112.9 to 59.5 swaps/s</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>6,610.0 mW</b></div><div class="cr-t"><i style="width:100.00%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>5,201.7 mW</b></div><div class="cr-t"><i style="width:78.69%"></i></div></div></div></li>
-<li><div class="lv-l"><span>Timers in embedded frames</span><b>−287<small> mW</small></b></div><p><code>ThrottleUnimportantFrameTimers</code>, six cross-origin frames; 1,189 to 249 runs/s</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Before</span><b>3,476.2 mW</b></div><div class="cr-t"><i style="width:52.59%"></i></div></div><div class="cr win"><div class="cr-l"><span>After</span><b>3,188.9 mW</b></div><div class="cr-t"><i style="width:48.24%"></i></div></div></div></li>
-</ol><p class="fn">Equal runs differ by at most 19, 90, and 42 mW.</p></div>
-      <div style="margin-top:22px"><div class="ab"><div class="ab-h"><h3>Fullscreen 1080p60 video</h3><span class="pill win">Stock AVD (uses kernel driver)</span></div><ol class="steps">
-<li><div class="lv-l"><span>Hardware decoding, H.264</span><b>−391<small> mW</small></b></div><p>Stock Helium uses AVD without any flag (60 AVD IRQ/s); 1.10 to 0.44 busy cores</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>Forced CPU decode</span><b>6,304.2 mW</b></div><div class="cr-t"><i style="width:95.37%"></i></div></div><div class="cr win"><div class="cr-l"><span>Stock, AVD</span><b>5,912.8 mW</b></div><div class="cr-t"><i style="width:89.45%"></i></div></div></div></li>
-<li><div class="lv-l"><span>H.264 in place of AV1</span><b>−631<small> mW</small></b></div><p>AV1 has no decoder in AVD, so it runs on the CPU</p><div class="cmp"><div class="cr base"><div class="cr-l"><span>AV1, CPU</span><b>6,365.1 mW</b></div><div class="cr-t"><i style="width:96.30%"></i></div></div><div class="cr win"><div class="cr-l"><span>H.264, AVD</span><b>5,734.1 mW</b></div><div class="cr-t"><i style="width:86.75%"></i></div></div></div></li>
-</ol><p class="fn">Equal runs differ by at most 71 and 150 mW. GPU still composites the video (~230 GPU IRQ/s).</p></div></div>
-      <h4>Not resolved</h4>
-      <ol class="nulls"><li><span>VP9 against H.264, both on AVD<small>Equal runs differ by up to 150 mW</small></span><b>+33 mW</b></li>
-<li><span>Timer limit in fullscreen video<small>500 to 9.9 runs/s; equal runs differ by up to 182 mW</small></span><b>−124 mW</b></li></ol>
-    </div>
-    <div class="card">
-      <div class="wf-h"><h3>Measured costs</h3><span>power added</span></div>
-      <ol class="rank"><li class="cost"><div class="rk-l"><span>Keyboard backlight, 100% <span class="pill own ups">Hardware / LED</span></span><b>+1,499.9<small> mW</small></b></div><div class="rk-t"><i style="width:99.99%"></i></div><p>One run per level; sits outside the 3.8 V rail</p></li>
-<li class="cost"><div class="rk-l"><span>Keyboard backlight, 50% <span class="pill own ups">Hardware / LED</span></span><b>+743.9<small> mW</small></b></div><div class="rk-t"><i style="width:49.59%"></i></div><p>Likely cause of the +440 mW 30 s post-wake transient (LEDs not logged in that capture)</p></li>
-<li class="cost"><div class="rk-l"><span>Wi-Fi power save lost by <code>tuned</code> <span class="pill own ups">Upstream: tuned</span></span><b>+222.0<small> mW</small></b></div><div class="rk-t"><i style="width:14.80%"></i></div><p>±0.3 mW. Leaving Power Saver turns it off until reboot</p></li></ol>
-      <h4>Measured savings</h4>
-      <ol class="rank"><li class="save"><div class="rk-l"><span><code>foot</code> in place of <code>kitty</code> (3.8 V rail) <span class="pill own ups">Userspace</span></span><b>−290.7<small> mW</small></b></div><div class="rk-t"><i style="width:19.38%"></i></div><p>60 Hz fast output, one block. Total −869.3 mW (rest outside chip rail unexplained); GPU IRQ 242 to 124/s</p></li>
-<li class="save"><div class="rk-l"><span>BlueZ config, Bluetooth on <span class="pill own ups">Upstream: BlueZ</span></span><b>−20.0<small> mW</small></b></div><div class="rk-t"><i style="width:1.33%"></i></div><p>±1.2 mW. <code>FastConnectable=false</code> + ChromeOS LE scan changed together</p></li></ol>
-      <h4>Tested, no saving found</h4>
-      <ol class="nulls"><li><span>GPU Fender delay, 40 to 2 ms (kernel)<small>24 Hz and 60 Hz; halves −7.1 to +7.7 mW</small></span><b>+0.3, +3.3 mW</b></li>
-<li><span><code>teo</code> against <code>menu</code> cpuidle (kernel)<small>1080p60 video</small></span><b>−2.5 mW</b></li>
-<li><span><code>lazy</code> against <code>full</code> preemption (kernel)<small>1080p60 video; both halves +15.2 mW</small></span><b>+15.2 mW</b></li>
-<li><span>Adaptive sync on a static screen (kernel)<small>Run-to-run spread 16.3 mW</small></span><b>+2.7 mW</b></li>
-<li><span><code>sta_pm_sc_offload</code> (Wi-Fi firmware)<small>Firmware already keeps it active ~99% of the time</small></span><b>Nothing to gain</b></li></ol>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="s-mat">
-  <div class="sh">
-    <div class="sh-text">
-      <h2 id="s-mat">Sub-component matrix</h2>
-      <p>Split strictly by repository ownership: Aurora Silicon (<code>linux</code> and <code>mesa</code>) first, followed by third-party upstream userspace.</p>
-    </div>
-  </div>
-  <div class="band aur" style="margin-top:0">
-    <div class="band-t"><span class="dot"></span>Aurora Silicon: <code>linux</code> &amp; <code>mesa</code></div>
-    <p>Kernel drivers, device tree, and G13S Mesa changes</p>
-  </div>
-  <div class="card scroll">
-    <table>
-      <thead><tr><th scope="col">Ref</th><th scope="col">Component</th><th scope="col">Effect</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead>
-      <tbody><tr class="grp"><th colspan="5" scope="rowgroup">Screen-off and idle — Aurora Linux kernel</th></tr>
+  <details class="drawer">
+    <summary><span class="sum-l">Full component matrix <span class="pill own aur">Aurora</span> <span class="pill own ups">Upstream</span></span><span class="sum-r">Expand<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="dbody">
+      <div class="band aur" style="margin-top:0"><div class="band-t"><span class="dot"></span>Aurora Silicon: <code>linux</code> &amp; <code>mesa</code></div></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Ref</th><th scope="col">Component</th><th scope="col">Effect</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead>
+          <tbody><tr class="grp"><th colspan="5" scope="rowgroup">Screen-off & idle</th></tr>
 <tr><td class="ref">#17</td><td>AXI2AF 4-way bridge</td><td class="eff win">−117.5 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">#12</td><td><code>dispext</code> display pipes</td><td class="eff win">−89.4 mW</td><td class="note"></td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref">#12</td><td><code>dispext</code> pipes</td><td class="eff win">−89.4 mW</td><td class="note"></td><td><span class="pill opt">Opt-in</span></td></tr>
 <tr><td class="ref">#08</td><td>ANE0 cluster gate</td><td class="eff win">−49 to −76 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#02</td><td>16-ch MCC/DCS gating</td><td class="eff win">−31.3 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#15</td><td>Unused NCO</td><td class="eff win">−20.8 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">#21</td><td><code>disp0</code> DPMS power-off</td><td class="eff win">−18.7 mW</td><td class="note"></td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">#07 #11 #24</td><td>Wave C DT</td><td class="eff win">−16.1 mW</td><td class="note">screen-off, <code>off-0</code> + <code>SSPS 0x02</code></td><td><span class="pill ok">Verified</span></td></tr>
-<tr class="grp"><th colspan="5" scope="rowgroup">Post-S2R — Aurora Linux kernel</th></tr>
-<tr><td class="ref">#01</td><td>SLC + fabric parity</td><td class="eff win">−141 mW</td><td class="note">idle; −3.95 W and +50.8% bandwidth active</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref">#21</td><td><code>disp0</code> DPMS off</td><td class="eff win">−18.7 mW</td><td class="note"></td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref">#07 #11 #24</td><td>Wave C DT</td><td class="eff win">−16.1 mW</td><td class="note"><code>off-0</code> + <code>SSPS 0x02</code></td><td><span class="pill ok">Verified</span></td></tr>
+<tr class="grp"><th colspan="5" scope="rowgroup">Post-S2R</th></tr>
+<tr><td class="ref">#01</td><td>SLC + fabric parity</td><td class="eff win">−141 mW</td><td class="note">−3.95 W, +50.8% BW active</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#27</td><td>APSC snooze restore</td><td class="eff win">−32.3 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#03</td><td>PCIe L1.2 across S2R</td><td class="eff win">−14.5 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#30 #31 #34</td><td>Wake hygiene</td><td class="eff">0 timeouts</td><td class="note">5/5 S2R</td><td><span class="pill ok">Verified</span></td></tr>
-<tr class="grp"><th colspan="5" scope="rowgroup">CPU, GPU, media, radio — Aurora Linux kernel &amp; Mesa</th></tr>
-<tr><td class="ref">#04</td><td>E-core floor</td><td class="eff win">−850.1 mW*</td><td class="note"><span class="pill opt">Tradeoff</span> Full stack vs stock; E-core 64M DRAM 170 to 484 ns</td><td><span class="pill ok">Verified</span></td></tr>
+<tr class="grp"><th colspan="5" scope="rowgroup">CPU, GPU, media, radio & Mesa</th></tr>
+<tr><td class="ref">#04</td><td>E-core floor</td><td class="eff win">−850.1 mW*</td><td class="note">Full stack; DRAM 170 to 484 ns</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#25</td><td>P-core clock weight</td><td class="eff win">−527.3 mW</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">#28</td><td>GPU low-power cap</td><td class="eff win">−6.52 W</td><td class="note">+33.1% perf/W at 76.5% throughput</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">#32 v2 #33</td><td>Wi-Fi PM2</td><td class="eff win">−127.5 mW</td><td class="note">streaming; 50/50, 0% loss, p99 5.73 ms</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref none">—</td><td>AVD off between frames</td><td class="eff win">−513.8 mW</td><td class="note">4K30 HEVC decode; −439.8 mW 1080p60; −513.7 mW in Firefox</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref none">—</td><td><code>apple-ave</code> vote on demand</td><td class="eff win">−608 mW</td><td class="note">720p30 encode, v9 vs v8; −203.4 mW vs OpenH264 at 1080p30</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">#09</td><td>AVD core/perf split</td><td class="eff"><code>off-0</code></td><td class="note"><code>pmp-avd-sys</code> during 4K30 decode</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref">#28</td><td>GPU low-power cap</td><td class="eff win">−6.52 W</td><td class="note">+33.1% perf/W</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref">#32 v2 #33</td><td>Wi-Fi PM2</td><td class="eff win">−127.5 mW</td><td class="note">50/50, 0% loss</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td>AVD inter-frame gate</td><td class="eff win">−513.8 mW</td><td class="note">4K30; −439.8 mW 1080p60</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref none">—</td><td><code>apple-ave</code> vote on demand</td><td class="eff win">−608 mW</td><td class="note">720p30 vs v8; −203 mW 1080p30 vs SW</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref">#09</td><td>AVD core/perf split</td><td class="eff"><code>off-0</code></td><td class="note">4K30 decode</td><td><span class="pill ok">Verified</span></td></tr>
 <tr><td class="ref">#16</td><td>SMC PDBR</td><td class="eff">live hwmon</td><td class="note"></td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">#10</td><td>CLPC zETM</td><td class="eff">clean</td><td class="note"><code>low-power</code> toggle</td><td><span class="pill boot">Booted</span></td></tr>
-<tr><td class="ref none">—</td><td>Mesa G13S Interchange (<code>aurora-silicon/mesa</code>)</td><td class="eff win">−123.8 mW</td><td class="note">full screen at 120 Hz, one run; 18/18 stress pass</td><td><span class="pill opt">Opt-in</span></td></tr></tbody>
-    </table>
-  </div>
-
-  <div class="band ups">
-    <div class="band-t"><span class="dot"></span>Upstream userspace (not Aurora-owned)</div>
-    <p>Compositor patches, browser flags, and system daemon fixes</p>
-  </div>
-  <div class="card scroll">
-    <table>
-      <thead><tr><th scope="col">Project</th><th scope="col">Component</th><th scope="col">Effect</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead>
-      <tbody><tr class="grp"><th colspan="5" scope="rowgroup">Compositors — KDE KWin &amp; wlroots (upstream, not Aurora-owned)</th></tr>
-<tr><td class="ref">KWin</td><td>NV12 direct scanout</td><td class="eff win">−1,375 ± 18 mW</td><td class="note">Stock vs patched KWin (mpv); Firefox in-page −2,018.2 mW with prefs</td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">KWin</td><td>Empty-frame skip</td><td class="eff win">−2,322.2 mW</td><td class="note">Firefox 4K30 fullscreen; −1,220.1 mW in-page 1080p60</td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">KWin</td><td>Adaptive 60 Hz idle pacing</td><td class="eff win">−1,152.4 mW</td><td class="note">windowed animation; 120 Hz on input</td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">wlroots</td><td>0.19.3 scanout, two patches</td><td class="eff win">−647.1 mW</td><td class="note">Sway scale 1.75; 0 wrong pictures in 24 offline scenes, 8 with stock</td><td><span class="pill ok">Verified</span></td></tr>
-<tr class="grp"><th colspan="5" scope="rowgroup">Browsers, players &amp; system daemons (upstream / userspace config)</th></tr>
-<tr><td class="ref">mpv</td><td><code>hwdec=auto-safe</code> + <code>dmabuf-wayland</code></td><td class="eff win">−1,028.9 mW</td><td class="note">4K SW to AVD (−473.0 mW 1080p); NV12 plane saves up to −3.41 W</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">Helium</td><td>Page animation at 60 Hz</td><td class="eff win">−1,406 mW</td><td class="note"><code>ThrottleMainFrameTo60Hz</code></td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">Helium</td><td>Energy Saver at 60 Hz</td><td class="eff win">−1,408 mW</td><td class="note">scrolling, <code>--energy-saver-fps-limit=60</code></td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">Helium</td><td>Embedded frame timers</td><td class="eff win">−287 mW</td><td class="note"><code>ThrottleUnimportantFrameTimers</code>, six cross-origin frames</td><td><span class="pill opt">Opt-in</span></td></tr>
-<tr><td class="ref">Helium</td><td>AVD decoding (stock default)</td><td class="eff win">−391 mW</td><td class="note">against CPU decoding; AV1 CPU decode costs +631 mW</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">Helium</td><td>Fullscreen timer limit</td><td class="eff">unclear</td><td class="note">−124 mW with a 182 mW spread</td><td><span class="pill mut">Unresolved</span></td></tr>
-<tr><td class="ref">tuned</td><td>Wi-Fi power save bug fix</td><td class="eff win">−222.0 mW</td><td class="note">±0.3 mW; leaving Power Saver disabled Wi-Fi power save until reboot</td><td><span class="pill ok">Verified</span></td></tr>
-<tr><td class="ref">BlueZ</td><td>Config (Bluetooth stays on)</td><td class="eff win">−20.0 mW</td><td class="note"><code>FastConnectable=false</code> + LE scan changed together</td><td><span class="pill ok">Verified</span></td></tr></tbody>
-    </table>
-  </div>
-</section>
-
-<section aria-labelledby="s-gate">
-  <div class="sh">
-    <div class="sh-text">
-      <h2 id="s-gate">Stability and upstream gates</h2>
+<tr><td class="ref">#10</td><td>CLPC zETM</td><td class="eff">clean</td><td class="note">low-power toggle</td><td><span class="pill boot">Booted</span></td></tr>
+<tr><td class="ref">Mesa</td><td>G13S Interchange</td><td class="eff win">−123.8 mW</td><td class="note">120 Hz; 18/18 pass</td><td><span class="pill opt">Opt-in</span></td></tr></tbody>
+        </table>
+      </div>
+      <div class="band ups"><div class="band-t"><span class="dot"></span>Upstream userspace</div></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Project</th><th scope="col">Component</th><th scope="col">Effect</th><th scope="col">Detail</th><th scope="col">Status</th></tr></thead>
+          <tbody><tr class="grp"><th colspan="5" scope="rowgroup">Compositors (KDE KWin & wlroots)</th></tr>
+<tr><td class="ref">KWin</td><td>NV12 direct scanout</td><td class="eff win">−1,375 ± 18 mW</td><td class="note">mpv; Firefox −2,018 mW w/ prefs</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref">KWin</td><td>Empty-frame skip</td><td class="eff win">−2,322.2 mW</td><td class="note">4K30; −1,220 mW in-page</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref">KWin</td><td>60 Hz idle pacing</td><td class="eff win">−1,152.4 mW</td><td class="note">120 Hz on input</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref">wlroots</td><td>0.19.3 scanout (2 patches)</td><td class="eff win">−647.1 mW</td><td class="note">scale 1.75; 0/24 wrong scenes</td><td><span class="pill ok">Verified</span></td></tr>
+<tr class="grp"><th colspan="5" scope="rowgroup">Browsers, players & daemons</th></tr>
+<tr><td class="ref">mpv</td><td><code>hwdec</code> + <code>dmabuf-wayland</code></td><td class="eff win">−1,028.9 mW</td><td class="note">4K SW to AVD; up to −3.41 W plane</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref">Helium</td><td>60 Hz page animation</td><td class="eff win">−1,406 mW</td><td class="note"><code>ThrottleMainFrameTo60Hz</code></td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref">Helium</td><td>60 Hz scroll</td><td class="eff win">−1,408 mW</td><td class="note">Energy Saver</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref">Helium</td><td>Iframe timers</td><td class="eff win">−287 mW</td><td class="note">6 cross-origin frames</td><td><span class="pill opt">Opt-in</span></td></tr>
+<tr><td class="ref">Helium</td><td>AVD decode (default)</td><td class="eff win">−391 mW</td><td class="note">vs CPU; AV1 +631 mW</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref">Helium</td><td>Fullscreen timer limit</td><td class="eff">unclear</td><td class="note">−124 mW, 182 mW spread</td><td><span class="pill mut">Unresolved</span></td></tr>
+<tr><td class="ref">tuned</td><td>Wi-Fi power save fix</td><td class="eff win">−222.0 mW</td><td class="note">±0.3 mW</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td class="ref">BlueZ</td><td>Config (BT on)</td><td class="eff win">−20.0 mW</td><td class="note">±1.2 mW</td><td><span class="pill ok">Verified</span></td></tr></tbody>
+        </table>
+      </div>
     </div>
-  </div>
-  <div class="gates">
-    <div class="gate"><strong class="win">60/60</strong><div><h3>Regression suite, v5 after 5× S2R</h3>
-      <div class="chips"><span>0 AER or faults</span><span>0.000% late 120 Hz frames</span><span>SLC 65.05 GB/s</span><span>6P DRAM 97.86 GB/s</span></div>
-      <p>All 12 flags are intentional <code>pmp-floor</code> tradeoffs.</p></div></div>
-    <div class="gate"><strong class="win">18/18</strong><div><h3>Mesa G13S Interchange stress</h3>
-      <div class="chips"><span>0 GPU faults</span><span>Stale-pixel probe pass</span><span>8-target probe pass</span></div>
-      <p>Run on an older base; rebuild and run conformance on <code>aurora-wip</code> before sending.</p></div></div>
-    <div class="gate"><strong class="win">0</strong><div><h3>Failed AVD resumes in 50,000</h3>
-      <div class="chips"><span>median 1.02 ms</span><span>max 6.49 ms</span><span>5,234 gated frames bit-exact</span></div>
-      <p>Endurance run of the loadable module on v8.</p></div></div>
-    <div class="gate"><strong class="win">5/5</strong><div><h3>Deep sleep cycles, v9</h3>
-      <div class="chips"><span>0 kernel faults</span><span>AVD bit-exact after wake</span><span>AVE encodes after wake</span></div>
-      <p>Built-in AVD passed 3,000 resumes pre-S2R (1.019 ms) and 1,000 post-S2R (1.015 ms).</p></div></div>
-    <div class="gate"><strong class="win">50/50</strong><div><h3>Wi-Fi PM2, v7</h3>
-      <div class="chips"><span>0% loss</span><span>p50 5.06 ms</span><span>p99 5.73 ms</span><span>max 6.91 ms</span></div></div></div>
-    <div class="gate"><strong>851</strong><div><h3>Screen-off idle on v9, mW</h3>
-      <div class="chips"><span>872.2 mW BT on</span><span>min 801.1 mW</span></div>
-      <p>4 Hz sensor poll; v7 quiescent read 819.1 / 852.1 mW in a separate session.</p></div></div>
-    <div class="gate"><strong class="win">0</strong><div><h3>Critical cross-board blockers</h3>
-      <p><b>2</b> checks before upstream: validate #02's channel registers on M1 Max/Ultra (gate-free), and run Mesa conformance on <code>aurora-wip</code> without an opt-in switch. HDMI/USB-C hotplug still needed for #11 and #12.</p></div></div>
-    <div class="gate"><strong>870</strong><div><h3>macOS screen-off, mW</h3>
-      <p>Single figure from issue #2838 without a capture. Indicative only: no matched macOS measurement exists for this machine.</p></div></div>
-  </div>
+  </details>
 </section>
 </main>
 
 <script>
-const WORKLOADS = [{"id": "screen-off", "group": "aur", "scale": "normal", "name": "Screen-off idle", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "post-S2R, BT off (852 mW BT on)", "bw": 1.1901, "aw": 0.8191, "b_txt": "1.19 W", "a_txt": "0.82 W", "dp": "\u221231%", "da_w": "\u22120.37 W"}, {"id": "idle-120", "group": "aur", "scale": "normal", "name": "120 Hz static idle", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "post-S2R, bl=28, settled", "bw": 3.2554, "aw": 2.7832, "b_txt": "3.26 W", "a_txt": "2.78 W", "dp": "\u221215%", "da_w": "\u22120.47 W"}, {"id": "avd-gate", "group": "aur", "scale": "normal", "name": "AVD 4K30 HEVC gating", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "decode only, apple-avd 100 to 2 ms (1080p60 \u22120.44 W)", "bw": 4.1059, "aw": 3.5921, "b_txt": "4.11 W", "a_txt": "3.59 W", "dp": "\u221213%", "da_w": "\u22120.51 W"}, {"id": "ave-1080", "group": "aur", "scale": "normal", "name": "1080p30 encode (AVE v9)", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "OpenH264 to apple-ave v9, 0.79 to 0.27 busy cores", "bw": 3.8421, "aw": 3.6387, "b_txt": "3.84 W", "a_txt": "3.64 W", "dp": "\u22125%", "da_w": "\u22120.20 W"}, {"id": "avd-sw-hw", "group": "aur", "scale": "normal", "name": "4K30 HEVC, SW to AVD", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "mpv hwdec=auto-safe, bl=71", "bw": 4.4505, "aw": 3.4216, "b_txt": "4.45 W", "a_txt": "3.42 W", "dp": "\u221223%", "da_w": "\u22121.03 W"}, {"id": "ecore", "group": "aur", "scale": "normal", "name": "Light E-core load", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "2\u00d760%, full stack vs stock (#04)", "bw": 4.2914, "aw": 3.4413, "b_txt": "4.29 W", "a_txt": "3.44 W", "dp": "\u221220%", "da_w": "\u22120.85 W"}, {"id": "pcore", "group": "aur", "scale": "normal", "name": "Light P-core load", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "2\u00d750% at 600 MHz (#25)", "bw": 3.307, "aw": 2.7797, "b_txt": "3.31 W", "a_txt": "2.78 W", "dp": "\u221216%", "da_w": "\u22120.53 W"}, {"id": "gpu-cap", "group": "aur", "scale": "stress", "name": "Heavy GPU, low-power", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "#28 GPU cap, 76.5% perf (+33.1% perf/W)", "bw": 20.41, "aw": 13.89, "b_txt": "20.41 W", "a_txt": "13.89 W", "dp": "\u221232%", "da_w": "\u22126.52 W"}, {"id": "slc-s2r", "group": "aur", "scale": "stress", "name": "18 MiB SLC, post-S2R", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "#01 fabric parity, +50.8% bandwidth", "bw": 18.1, "aw": 14.15, "b_txt": "18.10 W", "a_txt": "14.15 W", "dp": "\u221222%", "da_w": "\u22123.95 W"}, {"id": "ff-4k", "group": "ups", "scale": "normal", "name": "Firefox 4K30 fullscreen", "owner": "KWin + Kernel", "owner_cls": "mix", "sub": "KWin frame skip (\u22122.32 W) + kernel AVD gate (\u22120.51 W), across sessions", "bw": 6.91, "aw": 3.9744, "b_txt": "6.91 W", "a_txt": "3.97 W", "dp": "\u221242%", "da_w": "\u22122.94 W"}, {"id": "ff-page", "group": "ups", "scale": "normal", "name": "Firefox 1080p60 in-page", "owner": "KWin + Firefox + Kernel", "owner_cls": "mix", "sub": "NV12 underlay + KWin frame skip + kernel AVD gate, across sessions", "bw": 8.318, "aw": 4.3871, "b_txt": "8.32 W", "a_txt": "4.39 W", "dp": "\u221247%", "da_w": "\u22123.93 W"}, {"id": "mpv-kwin", "group": "ups", "scale": "normal", "name": "mpv 1080p60, KWin NV12", "owner": "Upstream: KWin", "owner_cls": "ups", "sub": "stock to patched KWin, identical mpv, 4 blocks (\u00b118 mW)", "bw": 6.2413, "aw": 4.8662, "b_txt": "6.24 W", "a_txt": "4.87 W", "dp": "\u221222%", "da_w": "\u22121.38 W"}, {"id": "mpv-4k-gpu", "group": "ups", "scale": "normal", "name": "mpv 4K30, GPU to NV12", "owner": "mpv + KWin", "owner_cls": "ups", "sub": "vo=gpu to dmabuf-wayland, 376 to 0 GPU IRQ/s", "bw": 7.6751, "aw": 4.2969, "b_txt": "7.68 W", "a_txt": "4.30 W", "dp": "\u221244%", "da_w": "\u22123.38 W"}, {"id": "sway-wlr", "group": "ups", "scale": "normal", "name": "Sway 1080p60, scale 1.75", "owner": "Upstream: wlroots", "owner_cls": "ups", "sub": "patched wlroots 0.19.3, 119.8 to 0.0 GPU IRQ/s", "bw": 5.4027, "aw": 4.7556, "b_txt": "5.40 W", "a_txt": "4.76 W", "dp": "\u221212%", "da_w": "\u22120.65 W"}, {"id": "kwin-anim", "group": "ups", "scale": "normal", "name": "Windowed animation", "owner": "KWin + Aurora Mesa", "owner_cls": "mix", "sub": "KWin 60 Hz idle pacing + Mesa Interchange", "bw": 4.6428, "aw": 3.3823, "b_txt": "4.64 W", "a_txt": "3.38 W", "dp": "\u221227%", "da_w": "\u22121.26 W"}, {"id": "hel-anim", "group": "ups", "scale": "normal", "name": "Helium animated page", "owner": "Upstream: Helium", "owner_cls": "ups", "sub": "ThrottleMainFrameTo60Hz, 118.6 to 59.4 swaps/s", "bw": 5.6642, "aw": 4.2578, "b_txt": "5.66 W", "a_txt": "4.26 W", "dp": "\u221225%", "da_w": "\u22121.41 W"}, {"id": "hel-scroll", "group": "ups", "scale": "normal", "name": "Helium 60 Hz scroll", "owner": "Upstream: Helium", "owner_cls": "ups", "sub": "Energy Saver 60 Hz, 112.9 to 59.5 swaps/s", "bw": 6.61, "aw": 5.2017, "b_txt": "6.61 W", "a_txt": "5.20 W", "dp": "\u221221%", "da_w": "\u22121.41 W"}, {"id": "hel-avd", "group": "ups", "scale": "normal", "name": "Helium 1080p60, CPU to AVD", "owner": "Helium + Kernel", "owner_cls": "mix", "sub": "AVD is stock default; AV1 CPU decode costs +0.63 W", "bw": 6.3042, "aw": 5.9128, "b_txt": "6.30 W", "a_txt": "5.91 W", "dp": "\u22126%", "da_w": "\u22120.39 W"}];
-const RAILS = [{"name": "Screen-off idle", "sub": "v9, BT off, 4 Hz sensor poll (v7 quiescent 0.82 W)", "pstr": 0.851, "slices": [0.131, 0.311, 0.287, 0.0, 0.122], "is_idle_ref": false}, {"name": "120 Hz static idle", "sub": "v7 settled, bl=28, 0.0 GPU IRQ/s", "pstr": 2.783, "slices": [0.255, 0.366, 1.271, 0.58, 0.313], "is_idle_ref": true}, {"name": "Firefox 4K30 HEVC", "sub": "stacked KWin + AVD 2 ms, 0.0 GPU IRQ/s", "pstr": 3.974, "slices": [0.4, 0.459, 1.522, 0.573, 1.02], "is_idle_ref": false}, {"name": "Windowed mpv 1080p60", "sub": "NV12 underlay on KWin, 0.0 GPU IRQ/s", "pstr": 4.173, "slices": [0.479, 0.51, 1.603, 0.575, 1.007], "is_idle_ref": false}, {"name": "Firefox 1080p60 in-page", "sub": "stacked NV12 + skip + AVD 2 ms, 0.1 GPU IRQ/s", "pstr": 4.387, "slices": [0.488, 0.517, 1.851, 0.575, 0.956], "is_idle_ref": false}];
+const WORKLOADS = [{"id": "screen-off", "group": "aur", "scale": "normal", "name": "Screen-off idle", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "post-S2R, BT off", "bw": 1.1901, "aw": 0.8191, "b_txt": "1.19 W", "a_txt": "0.82 W", "dp": "\u221231%", "da_w": "\u22120.37 W"}, {"id": "idle-120", "group": "aur", "scale": "normal", "name": "120 Hz static idle", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "bl=28, settled", "bw": 3.2554, "aw": 2.7832, "b_txt": "3.26 W", "a_txt": "2.78 W", "dp": "\u221215%", "da_w": "\u22120.47 W"}, {"id": "avd-gate", "group": "aur", "scale": "normal", "name": "AVD 4K30 gating", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "100 to 2 ms delay", "bw": 4.1059, "aw": 3.5921, "b_txt": "4.11 W", "a_txt": "3.59 W", "dp": "\u221213%", "da_w": "\u22120.51 W"}, {"id": "ave-1080", "group": "aur", "scale": "normal", "name": "1080p30 encode (AVE v9)", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "0.79 to 0.27 cores", "bw": 3.8421, "aw": 3.6387, "b_txt": "3.84 W", "a_txt": "3.64 W", "dp": "\u22125%", "da_w": "\u22120.20 W"}, {"id": "avd-sw-hw", "group": "aur", "scale": "normal", "name": "4K30 HEVC, SW to AVD", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "mpv hwdec, bl=71", "bw": 4.4505, "aw": 3.4216, "b_txt": "4.45 W", "a_txt": "3.42 W", "dp": "\u221223%", "da_w": "\u22121.03 W"}, {"id": "ecore", "group": "aur", "scale": "normal", "name": "Light E-core load", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "2\u00d760%, full stack (#04)", "bw": 4.2914, "aw": 3.4413, "b_txt": "4.29 W", "a_txt": "3.44 W", "dp": "\u221220%", "da_w": "\u22120.85 W"}, {"id": "pcore", "group": "aur", "scale": "normal", "name": "Light P-core load", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "2\u00d750%, 600 MHz (#25)", "bw": 3.307, "aw": 2.7797, "b_txt": "3.31 W", "a_txt": "2.78 W", "dp": "\u221216%", "da_w": "\u22120.53 W"}, {"id": "gpu-cap", "group": "aur", "scale": "stress", "name": "Heavy GPU, low-power", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "#28, 76.5% perf", "bw": 20.41, "aw": 13.89, "b_txt": "20.41 W", "a_txt": "13.89 W", "dp": "\u221232%", "da_w": "\u22126.52 W"}, {"id": "slc-s2r", "group": "aur", "scale": "stress", "name": "18 MiB SLC, post-S2R", "owner": "Aurora Kernel", "owner_cls": "aur", "sub": "#01, +50.8% BW", "bw": 18.1, "aw": 14.15, "b_txt": "18.10 W", "a_txt": "14.15 W", "dp": "\u221222%", "da_w": "\u22123.95 W"}, {"id": "ff-4k", "group": "ups", "scale": "normal", "name": "Firefox 4K30 fullscreen", "owner": "KWin + Kernel", "owner_cls": "mix", "sub": "frame skip + AVD gate", "bw": 6.91, "aw": 3.9744, "b_txt": "6.91 W", "a_txt": "3.97 W", "dp": "\u221242%", "da_w": "\u22122.94 W"}, {"id": "ff-page", "group": "ups", "scale": "normal", "name": "Firefox 1080p60 in-page", "owner": "KWin + Firefox + Kernel", "owner_cls": "mix", "sub": "NV12 + skip + AVD gate", "bw": 8.318, "aw": 4.3871, "b_txt": "8.32 W", "a_txt": "4.39 W", "dp": "\u221247%", "da_w": "\u22123.93 W"}, {"id": "mpv-kwin", "group": "ups", "scale": "normal", "name": "mpv 1080p60, KWin NV12", "owner": "Upstream: KWin", "owner_cls": "ups", "sub": "4 blocks, \u00b118 mW", "bw": 6.2413, "aw": 4.8662, "b_txt": "6.24 W", "a_txt": "4.87 W", "dp": "\u221222%", "da_w": "\u22121.38 W"}, {"id": "mpv-4k-gpu", "group": "ups", "scale": "normal", "name": "mpv 4K30, GPU to NV12", "owner": "mpv + KWin", "owner_cls": "ups", "sub": "376 to 0 GPU IRQ/s", "bw": 7.6751, "aw": 4.2969, "b_txt": "7.68 W", "a_txt": "4.30 W", "dp": "\u221244%", "da_w": "\u22123.38 W"}, {"id": "sway-wlr", "group": "ups", "scale": "normal", "name": "Sway 1080p60, scale 1.75", "owner": "Upstream: wlroots", "owner_cls": "ups", "sub": "0.0 GPU IRQ/s", "bw": 5.4027, "aw": 4.7556, "b_txt": "5.40 W", "a_txt": "4.76 W", "dp": "\u221212%", "da_w": "\u22120.65 W"}, {"id": "kwin-anim", "group": "ups", "scale": "normal", "name": "Windowed animation", "owner": "KWin + Aurora Mesa", "owner_cls": "mix", "sub": "60 Hz pace + Interchange", "bw": 4.6428, "aw": 3.3823, "b_txt": "4.64 W", "a_txt": "3.38 W", "dp": "\u221227%", "da_w": "\u22121.26 W"}, {"id": "hel-anim", "group": "ups", "scale": "normal", "name": "Helium animated page", "owner": "Upstream: Helium", "owner_cls": "ups", "sub": "119 to 59 swaps/s", "bw": 5.6642, "aw": 4.2578, "b_txt": "5.66 W", "a_txt": "4.26 W", "dp": "\u221225%", "da_w": "\u22121.41 W"}, {"id": "hel-scroll", "group": "ups", "scale": "normal", "name": "Helium 60 Hz scroll", "owner": "Upstream: Helium", "owner_cls": "ups", "sub": "113 to 60 swaps/s", "bw": 6.61, "aw": 5.2017, "b_txt": "6.61 W", "a_txt": "5.20 W", "dp": "\u221221%", "da_w": "\u22121.41 W"}, {"id": "hel-avd", "group": "ups", "scale": "normal", "name": "Helium 1080p60, CPU to AVD", "owner": "Helium + Kernel", "owner_cls": "mix", "sub": "AVD default; AV1 +0.63 W", "bw": 6.3042, "aw": 5.9128, "b_txt": "6.30 W", "a_txt": "5.91 W", "dp": "\u22126%", "da_w": "\u22120.39 W"}];
+const RAILS = [{"name": "Screen-off idle", "sub": "v9, BT off", "pstr": 0.851, "slices": [0.131, 0.311, 0.287, 0.0, 0.122], "is_idle_ref": false}, {"name": "120 Hz static idle", "sub": "v7, bl=28, 0 GPU IRQ/s", "pstr": 2.783, "slices": [0.255, 0.366, 1.271, 0.58, 0.313], "is_idle_ref": true}, {"name": "Firefox 4K30 HEVC", "sub": "stacked, 0 GPU IRQ/s", "pstr": 3.974, "slices": [0.4, 0.459, 1.522, 0.573, 1.02], "is_idle_ref": false}, {"name": "Windowed mpv 1080p60", "sub": "NV12, 0 GPU IRQ/s", "pstr": 4.173, "slices": [0.479, 0.51, 1.603, 0.575, 1.007], "is_idle_ref": false}, {"name": "Firefox 1080p60 in-page", "sub": "stacked, 0.1 GPU IRQ/s", "pstr": 4.387, "slices": [0.488, 0.517, 1.851, 0.575, 0.956], "is_idle_ref": false}];
 const RAIL_COLORS = ["#38bdf8", "#fb923c", "#a78bfa", "#f59e0b", "#f472b6"];
 let state = { pack: "a", scope: "all", unit: "w", rail: "abs" };
 const wh = () => state.pack === "a" ? 57.8 : 69.6;
 
-function fmtH(w, places) {
-  return (wh() / w).toFixed(places) + " h";
-}
+function fmtH(w, places) { return (wh() / w).toFixed(places) + " h"; }
 
 function renderBar(cls, val, maxVal, text) {
   const frac = Math.min(1, val / maxVal);
@@ -763,12 +715,12 @@ function renderWorkloads() {
   const wrap = document.getElementById("workload-chart");
   const sub = document.getElementById("ch-sub");
   const isW = state.unit === "w";
-  sub.innerHTML = isW ? "<b>System draw</b>, lower is better" : `<b>Projected battery runtime</b> on ${wh().toFixed(1)} Wh pack, higher is better`;
+  sub.innerHTML = isW ? "<b>System draw</b>, lower is better" : `<b>Runtime</b> (${wh().toFixed(1)} Wh), higher is better`;
 
   const groups = [
-    { key: "aur", cls: "aur", label: "Aurora Silicon: Linux kernel (everyday & video)", scale: "normal" },
-    { key: "ups", cls: "ups", label: "Upstream userspace & combined stacks (KWin, wlroots, Helium, Firefox, mpv)", scale: "normal" },
-    { key: "aur", cls: "aur", label: "Aurora Silicon: Linux kernel (high-power stress, separate scale)", scale: "stress" },
+    { key: "aur", cls: "aur", label: "Aurora Kernel", scale: "normal" },
+    { key: "ups", cls: "ups", label: "Upstream Userspace & Combined", scale: "normal" },
+    { key: "aur", cls: "aur", label: "Aurora Kernel (high-power stress)", scale: "stress" },
   ].filter(g => state.scope === "all" || state.scope === g.key);
 
   let html = "";
@@ -782,7 +734,7 @@ function renderWorkloads() {
       ? (g.scale === "stress" ? ["0 W", "5.5 W", "11 W", "16.5 W", "22 W"] : ["0 W", "2.25 W", "4.5 W", "6.75 W", "9 W"])
       : [0, 0.25, 0.5, 0.75, 1].map(f => Math.round(maxVal * f) + " h");
 
-    html += `<div class="ch-sec ${g.cls}"><span class="dot"></span>${g.label}</div><div class="chart-wrap">`;
+    html += `<div class="ch-sec ${g.cls}"><span class="dot"></span>${g.label}</div><div>`;
     for (const w of rows) {
       const places = g.scale === "stress" ? 2 : 1;
       const bVal = isW ? w.bw : wh() / w.bw;
@@ -793,9 +745,9 @@ function renderWorkloads() {
       const gainH = "+" + (wh() / w.aw - wh() / w.bw).toFixed(places) + " h";
       const pillTxt = isW ? w.dp : gainPct;
       const subTxt = isW ? w.da_w : gainH;
-      const ownHtml = g.key === "ups" ? `<div class="wrow-own"><span class="pill own ${w.owner_cls}">${w.owner}</span></div>` : "";
+      const tag = g.key === "ups" ? `<em class="${w.owner_cls}">${w.owner.replace("Upstream: ", "")}</em>` : "";
       html += `<div class="wrow">
-        <div class="wrow-n"><b>${w.name}</b>${ownHtml}<small>${w.sub}</small></div>
+        <div class="wrow-n"><b>${w.name}</b><small>${tag}${w.sub}</small></div>
         <div class="wrow-bars grid-bg">${renderBar("b", bVal, maxVal, bTxt)}${renderBar("a", aVal, maxVal, aTxt)}</div>
         <div class="wrow-r"><span class="pill win">${pillTxt}</span><small>${subTxt}</small></div>
       </div>`;
@@ -826,7 +778,7 @@ function renderRails() {
     html += `<div class="rrow">
       <div class="rrow-n"><b>${r.name}</b><small>${r.sub}</small></div>
       <div class="rstack grid-bg">${segs}</div>
-      <div class="rrow-r"><b>${deltaMode ? "+" : ""}${total.toFixed(2)} W</b><small>${deltaMode ? "vs 120 Hz idle" : "PSTR total"}</small></div>
+      <div class="rrow-r"><b>${deltaMode ? "+" : ""}${total.toFixed(2)} W</b><small>${deltaMode ? "vs idle" : "PSTR"}</small></div>
     </div>`;
   }
   html += `<div class="raxis"><span></span><div class="waxis-ticks">${ticks.map(t => `<span>${t}</span>`).join("")}</div><span></span></div>`;
@@ -839,9 +791,7 @@ function wireSeg(id, key, onChange) {
     if (!b) return;
     const val = b.dataset.p || b.dataset.s || b.dataset.u || b.dataset.r;
     state[key] = val;
-    for (const btn of e.currentTarget.children) {
-      btn.setAttribute("aria-pressed", String(btn === b));
-    }
+    for (const btn of e.currentTarget.children) btn.setAttribute("aria-pressed", String(btn === b));
     onChange();
   });
 }
